@@ -1,0 +1,211 @@
+"""ForgeAI agent runtime – execute queries against a loaded agent bundle."""
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Any, Optional
+
+from pydantic import BaseModel
+
+from forgeai.contracts import (
+    AgentDefinition,
+    AgentResponse,
+    Citation,
+    ResponseStatus,
+)
+from forgeai.llm import OllamaAdapter, SchemaValidationError
+from forgeai.runtime.generator import build_runtime_system_prompt
+
+
+ANSWER_SCHEMA = {
+    "type": "object",
+    "required": ["status", "answer", "citations"],
+    "properties": {
+        "status": {
+            "type": "string",
+            "enum": ["answered", "refused", "insufficient_evidence", "clarification_needed"],
+        },
+        "answer": {"type": "string"},
+        "clarification_request": {"type": "string"},
+        "citations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["document_id", "locator"],
+                "properties": {
+                    "document_id": {"type": "string"},
+                    "locator": {"type": "string"},
+                    "excerpt": {"type": "string"},
+                },
+            },
+        },
+    },
+}
+
+
+class RawAnswer(BaseModel):
+    status: str
+    answer: str = ""
+    clarification_request: str = ""
+    citations: list[dict[str, Any]] = []
+
+
+class AgentRuntime:
+    """Loads an agent bundle and answers questions."""
+
+    def __init__(
+        self,
+        agent_def: AgentDefinition,
+        retriever: Any,  # forgeai.retrieval.Retriever
+        llm: OllamaAdapter,
+    ) -> None:
+        self.agent_def = agent_def
+        self.retriever = retriever
+        self.llm = llm
+        self._history: list[dict[str, str]] = []
+        self._tool_dispatch_count = 0
+        self._max_tool_calls = 2
+
+    def reset_history(self) -> None:
+        self._history = []
+
+    def answer(
+        self,
+        question: str,
+        *,
+        frozen_evidence: Optional[list[dict[str, Any]]] = None,
+        reset_history: bool = False,
+    ) -> tuple[AgentResponse, dict[str, Any]]:
+        """
+        Answer a question. Returns (AgentResponse, metadata_dict).
+        `frozen_evidence` pins retrieval for deterministic eval (don't use in chat).
+        """
+        if reset_history:
+            self.reset_history()
+
+        t0 = time.perf_counter()
+        # 1. Retrieve evidence (or use frozen)
+        passages = frozen_evidence if frozen_evidence is not None else self.retriever.retrieve(question)
+
+        # 2. Build system prompt with evidence
+        sys_prompt = build_runtime_system_prompt(self.agent_def, passages)
+
+        # 3. Build messages
+        messages: list[dict[str, str]] = [{"role": "system", "content": sys_prompt}]
+        for h in self._history[-6:]:  # bounded history
+            messages.append(h)
+        messages.append({"role": "user", "content": question})
+
+        # 4. Call LLM with structured output
+        schema_repair_count = 0
+        operational_error: Optional[str] = None
+        raw_answer: Optional[RawAnswer] = None
+        usage: dict[str, Any] = {}
+
+        try:
+            raw_answer, usage = self.llm.chat_structured(
+                messages,
+                RawAnswer,
+                temperature=0.0,
+                max_repair_attempts=1,
+            )
+        except SchemaValidationError as e:
+            schema_repair_count = 1
+            operational_error = f"Schema repair failed: {e}"
+        except Exception as e:
+            operational_error = f"LLM error: {e}"
+
+        t1 = time.perf_counter()
+
+        # 5. Validate citations
+        valid_doc_ids = {p["document_id"] for p in passages}
+        citations: list[Citation] = []
+        if raw_answer:
+            for c in raw_answer.citations:
+                did = c.get("document_id", "")
+                if did in valid_doc_ids or not did:
+                    citations.append(
+                        Citation(
+                            document_id=did,
+                            locator=c.get("locator", ""),
+                            excerpt=c.get("excerpt", "")[:300],
+                        )
+                    )
+
+        # 6. Build response
+        if raw_answer:
+            try:
+                status = ResponseStatus(raw_answer.status)
+            except ValueError:
+                status = ResponseStatus.insufficient_evidence
+
+            response = AgentResponse(
+                status=status,
+                answer=raw_answer.answer,
+                clarification_request=raw_answer.clarification_request,
+                citations=citations,
+                schema_repair_count=schema_repair_count,
+                operational_error=operational_error,
+            )
+        else:
+            response = AgentResponse(
+                status=ResponseStatus.insufficient_evidence,
+                answer="",
+                operational_error=operational_error,
+                schema_repair_count=schema_repair_count,
+            )
+
+        # 7. Update history
+        self._history.append({"role": "user", "content": question})
+        self._history.append({
+            "role": "assistant",
+            "content": response.answer or response.clarification_request or "(no answer)",
+        })
+
+        meta = {
+            "latency_s": t1 - t0,
+            "passages_retrieved": len(passages),
+            "usage": usage,
+        }
+        return response, meta
+
+    @classmethod
+    def from_bundle(
+        cls,
+        bundle_dir: Path,
+        llm: Optional[OllamaAdapter] = None,
+    ) -> "AgentRuntime":
+        """Load a bundle from disk and return a runtime instance."""
+        from forgeai.ingest import ingest_folder
+        from forgeai.retrieval import LexicalIndex, Retriever
+
+        agent_path = bundle_dir / "agent.json"
+        if not agent_path.exists():
+            raise FileNotFoundError(f"agent.json not found in {bundle_dir}")
+
+        agent_def = AgentDefinition.model_validate_json(agent_path.read_text())
+
+        # Rebuild index from bundled sources
+        docs_dir = bundle_dir / "docs"
+        db_path = bundle_dir / "index.sqlite"
+
+        if docs_dir.exists():
+            _, records = ingest_folder(docs_dir)
+            idx = LexicalIndex(db_path)
+            idx.build(records)
+        elif db_path.exists():
+            idx = LexicalIndex(db_path)
+        else:
+            raise FileNotFoundError(f"No docs/ or index.sqlite in {bundle_dir}")
+
+        retriever = Retriever(
+            idx,
+            top_k=agent_def.retrieval.top_k,
+            evidence_budget_tokens=agent_def.retrieval.evidence_budget_tokens,
+        )
+
+        if llm is None:
+            llm = OllamaAdapter(model=agent_def.runtime_model)
+
+        return cls(agent_def, retriever, llm)
