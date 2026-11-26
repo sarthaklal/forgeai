@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+runs/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.ipynb_checkpoints/
+# Never commit model weights or rebuildable caches
+*.gguf
+*.bin
+embeddings_cache/
+index_cache/
