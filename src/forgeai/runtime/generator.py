@@ -117,12 +117,20 @@ def generate_agent_definition(
         tid = t.get("tool_id", "")
         if tid not in AVAILABLE_TOOLS:
             continue
+        perms = t.get("permissions", [])
+        if isinstance(perms, str):
+            perms = [perms]
+        elif not isinstance(perms, list):
+            perms = []
+        params = t.get("parameters", {})
+        if not isinstance(params, dict):
+            params = {}
         tools.append(
             ToolConfig(
                 tool_id=tid,
-                rationale=t.get("rationale", ""),
-                permissions=t.get("permissions", []),
-                parameters=t.get("parameters", {}),
+                rationale=str(t.get("rationale", "")),
+                permissions=[str(p) for p in perms],
+                parameters=params,
             )
         )
 
