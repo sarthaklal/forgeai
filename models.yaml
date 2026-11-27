@@ -1,0 +1,97 @@
+# models.yaml – role-based model routing (hypotheses; update from Day 1 and Day 5 results)
+# Edit this file; never hardcode model names in source code.
+# profile: groq | ollama   (can be overridden with --profile flag)
+
+profile: ollama   # Default: local. Switch to groq when GROQ_API_KEY is set and brief allows hosted inference.
+
+roles:
+  intake:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-20b
+    reasoning_effort: low
+  groundability:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-20b
+    reasoning_effort: medium
+  agent_gen:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-20b
+    reasoning_effort: medium
+  eval_gen:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-120b
+    reasoning_effort: medium
+  runtime:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-120b
+    reasoning_effort: low
+  eval_verify:
+    model: gemma3:4b           # groq equivalent: qwen/qwen3.8-27b  (DIFFERENT family from generator)
+    reasoning_effort: low
+  judge:
+    model: gemma3:4b           # groq equivalent: qwen/qwen3.8-27b  (DIFFERENT family from runtime)
+    reasoning_effort: low
+  critic:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-120b
+    reasoning_effort: high
+  patch:
+    model: qwen2.5:7b          # groq equivalent: openai/gpt-oss-120b
+    reasoning_effort: medium
+
+# Groq profile overrides (applied when profile: groq or --profile groq)
+groq_roles:
+  intake:
+    model: openai/gpt-oss-20b
+    reasoning_effort: low
+  groundability:
+    model: openai/gpt-oss-20b
+    reasoning_effort: medium
+  agent_gen:
+    model: openai/gpt-oss-20b
+    reasoning_effort: medium
+  eval_gen:
+    model: openai/gpt-oss-120b
+    reasoning_effort: medium
+  runtime:
+    model: openai/gpt-oss-120b
+    reasoning_effort: low
+  eval_verify:
+    model: qwen/qwen3.8-27b
+    reasoning_effort: low
+  judge:
+    model: qwen/qwen3.8-27b
+    reasoning_effort: low
+  critic:
+    model: openai/gpt-oss-120b
+    reasoning_effort: high
+  patch:
+    model: openai/gpt-oss-120b
+    reasoning_effort: medium
+
+fallback_profile: ollama
+
+# Model family declarations for family-conflict validation
+# The loader ensures judge != runtime family, eval_verify != eval_gen family
+model_families:
+  "qwen2.5:7b": qwen
+  "qwen2.5:3b": qwen
+  "gemma3:4b": gemma
+  "gemma3:12b": gemma
+  "mistral:latest": mistral
+  "openai/gpt-oss-20b": gpt-oss
+  "openai/gpt-oss-120b": gpt-oss
+  "qwen/qwen3.8-27b": qwen
+
+# Groq rate-limit config (tokens/min and requests/min per model)
+# Confirm in doctor before trusting; these change without notice
+groq_limits:
+  "openai/gpt-oss-120b":
+    requests_per_min: 30
+    tokens_per_min: 8000
+    requests_per_day: 1000
+    tokens_per_day: 200000
+  "openai/gpt-oss-20b":
+    requests_per_min: 30
+    tokens_per_min: 8000
+    requests_per_day: 1000
+    tokens_per_day: 200000
+  "qwen/qwen3.8-27b":
+    requests_per_min: 30
+    tokens_per_min: 8000
+    requests_per_day: 1000
+    tokens_per_day: 200000
