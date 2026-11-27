@@ -105,6 +105,15 @@ def _status(raw: str) -> ResponseStatus:
         return ResponseStatus.answered
 
 
+def _locator_str(rec: dict[str, Any]) -> str:
+    if "locator_type" in rec:
+        return f"{rec['locator_type']}:{rec.get('locator_value', '')}"
+    loc = rec.get("locator", {})
+    if isinstance(loc, dict):
+        return f"{loc.get('locator_type', '')}:{loc.get('value', '')}"
+    return str(loc)
+
+
 def _eval_type_distribution(target_total: int = 24) -> list[tuple[EvalType, int]]:
     """Target distribution: 24 (18 dev + 6 holdout) or 20 (14 dev + 6 holdout in demo mode)."""
     if target_total <= 20:
@@ -171,11 +180,11 @@ def generate_eval_cases(
                     f"[{s['document_id']}]\n{s['text'][:500]}" for s in sample
                 )
                 doc_id = sample[0]["document_id"]
-                locator = f"{sample[0]['locator_type']}:{sample[0]['locator_value']}"
+                locator = _locator_str(sample[0])
                 anchor_spans = [
                     EvidenceAnchor(
                         document_id=s["document_id"],
-                        locator=f"{s['locator_type']}:{s['locator_value']}",
+                        locator=_locator_str(s),
                         span=s["text"][:200],
                     )
                     for s in sample
@@ -184,7 +193,7 @@ def generate_eval_cases(
                 s = random.choice(records)
                 passage_text = s["text"][:600]
                 doc_id = s["document_id"]
-                locator = f"{s['locator_type']}:{s['locator_value']}"
+                locator = _locator_str(s)
                 anchor_spans = [
                     EvidenceAnchor(
                         document_id=doc_id,
