@@ -1,0 +1,9 @@
+sku,part_name,category,unit_price_usd,stock_qty,lead_time_days,moq,hazmat
+SP-101,Cylinder Head Gasket Kit,Main Engine,145.00,24,3,2,false
+SP-102,Fuel Injector Nozzle Assembly,Main Engine,420.00,8,7,1,false
+SP-103,Sea Water Cooling Pump Impeller,Cooling,88.50,35,2,4,false
+SP-104,Turbocharger Bearing Cartridge,Turbocharger,1250.00,3,14,1,false
+SP-105,Bilge Oily Water Separator Filter,Pollution Control,64.00,50,2,5,false
+SP-106,Emergency Fire Pump Mechanical Seal,Safety,210.00,12,5,2,false
+SP-107,Lithium Battery Pack for EPIRB,Safety,175.00,15,10,1,true
+SP-108,Steering Gear Hydraulic Hose 2m,Deck & Steering,95.00,18,4,2,false

@@ -1,0 +1,1 @@
+Synthetic HR policy documents authored for Northstar Logistics covering leave, expenses, and hybrid/remote work with explicit numerical thresholds, approval rules, and document IDs (HR-POL-01 through HR-POL-03).
