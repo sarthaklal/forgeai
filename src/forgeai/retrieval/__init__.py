@@ -122,47 +122,27 @@ class LexicalIndex:
 
     def search(self, query: str, top_k: int = 20) -> list[dict[str, Any]]:
         """Return up to top_k records ranked by FTS5 BM25."""
+        import re
+
         conn = self._connect()
-        # Sanitize query for FTS5
-        safe_q = query.replace('"', '""').strip()
-        if not safe_q:
+        tokens = re.findall(r"[A-Za-z0-9_]+", query)
+        if not tokens:
             return []
-        try:
-            rows = conn.execute(
-                """
-                SELECT m.record_id, m.document_id, m.file_path, m.locator_type,
-                       m.locator_value, m.text, m.token_count, m.chunk_index,
-                       m.meta_json,
-                       rank AS bm25_score
-                FROM evidence_fts
-                JOIN evidence_meta m ON evidence_fts.rowid = m.rowid
-                WHERE evidence_fts MATCH ?
-                ORDER BY rank
-                LIMIT ?
-                """,
-                (safe_q, top_k),
-            ).fetchall()
-        except sqlite3.OperationalError:
-            # Fallback: strip special chars and retry
-            safe_q2 = " ".join(
-                w for w in safe_q.split() if w.isalnum() or len(w) > 2
-            )
-            if not safe_q2:
-                return []
-            rows = conn.execute(
-                """
-                SELECT m.record_id, m.document_id, m.file_path, m.locator_type,
-                       m.locator_value, m.text, m.token_count, m.chunk_index,
-                       m.meta_json,
-                       rank AS bm25_score
-                FROM evidence_fts
-                JOIN evidence_meta m ON evidence_fts.rowid = m.rowid
-                WHERE evidence_fts MATCH ?
-                ORDER BY rank
-                LIMIT ?
-                """,
-                (safe_q2, top_k),
-            ).fetchall()
+        safe_q = " OR ".join(f'"{t}"' for t in tokens[:12])
+        rows = conn.execute(
+            """
+            SELECT m.record_id, m.document_id, m.file_path, m.locator_type,
+                   m.locator_value, m.text, m.token_count, m.chunk_index,
+                   m.meta_json,
+                   rank AS bm25_score
+            FROM evidence_fts
+            JOIN evidence_meta m ON evidence_fts.rowid = m.rowid
+            WHERE evidence_fts MATCH ?
+            ORDER BY rank
+            LIMIT ?
+            """,
+            (safe_q, top_k),
+        ).fetchall()
         return [dict(r) for r in rows]
 
     def exact_lookup(self, term: str, field_hint: str = "") -> list[dict[str, Any]]:
