@@ -14,7 +14,7 @@ from forgeai.contracts import (
     Citation,
     ResponseStatus,
 )
-from forgeai.llm import OllamaAdapter, SchemaValidationError
+from forgeai.llm import LLMClient, SchemaValidationError
 from forgeai.runtime.generator import build_runtime_system_prompt
 
 
@@ -58,7 +58,7 @@ class AgentRuntime:
         self,
         agent_def: AgentDefinition,
         retriever: Any,  # forgeai.retrieval.Retriever
-        llm: OllamaAdapter,
+        llm: LLMClient,
     ) -> None:
         self.agent_def = agent_def
         self.retriever = retriever
@@ -174,10 +174,12 @@ class AgentRuntime:
     def from_bundle(
         cls,
         bundle_dir: Path,
-        llm: Optional[OllamaAdapter] = None,
+        llm: Optional[LLMClient] = None,
     ) -> "AgentRuntime":
         """Load a bundle from disk and return a runtime instance."""
         from forgeai.ingest import ingest_folder
+        from forgeai.llm.groq import GroqClient
+        from forgeai.llm.ollama import OllamaClient
         from forgeai.retrieval import LexicalIndex, Retriever
 
         agent_path = bundle_dir / "agent.json"
@@ -206,6 +208,9 @@ class AgentRuntime:
         )
 
         if llm is None:
-            llm = OllamaAdapter(model=agent_def.runtime_model)
+            if agent_def.provider == "groq":
+                llm = GroqClient(model=agent_def.runtime_model)
+            else:
+                llm = OllamaClient(model=agent_def.runtime_model)
 
         return cls(agent_def, retriever, llm)

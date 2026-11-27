@@ -1,175 +1,137 @@
-"""ModelRouter – loads models.yaml, enforces family conflicts, returns clients."""
+"""ModelRouter – loads models.yaml, enforces family conflicts, returns LLMClient instances."""
 from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, Type, TypeVar
 
 import yaml
+from pydantic import BaseModel
 
-from .base import LLMClient, LLMError
-from .ollama import OllamaClient
-from .groq import GroqClient
+from .base import LLMClient, LLMError, LLMUsage
 from .fake import FakeClient
+from .groq import GroqClient
+from .ollama import OllamaClient
 
+T = TypeVar("T", bound=BaseModel)
 
-# ---------------------------------------------------------------------------
-# Constants
-# ---------------------------------------------------------------------------
+_DEFAULT_MODELS_YAML = Path(__file__).resolve().parent.parent.parent.parent / "models.yaml"
 
-_MODELS_YAML = Path(__file__).parent.parent.parent.parent / "models.yaml"
-# Fallback: look in cwd
-if not _MODELS_YAML.exists():
-    _MODELS_YAML = Path("models.yaml")
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 
 def _load_yaml(path: Path) -> dict[str, Any]:
     with open(path, "r") as fh:
-        return yaml.safe_load(fh)
+        return yaml.safe_load(fh) or {}
 
-
-# ---------------------------------------------------------------------------
-# ModelRouter
-# ---------------------------------------------------------------------------
 
 class FamilyConflictError(LLMError):
-    """Raised when judge and runtime share the same model family."""
+    """Raised when judge/runtime or eval_verify/eval_gen share the same model family."""
 
 
 class ModelRouter:
-    """Route LLM requests to the right provider/model based on role.
+    """Route LLM requests to Ollama, Groq, or Fake clients based on role in models.yaml."""
 
-    Loads ``models.yaml`` from the project root.  Instantiates one client per
-    provider per router lifetime (cached).  Validates family-conflict rules
-    before first use.
-    """
-
-    def __init__(self, profile: str = "ollama", models_path: Path | None = None):
-        self.profile = profile
-        path = models_path or _MODELS_YAML
+    def __init__(self, profile: Optional[str] = None, models_path: Optional[Path] = None) -> None:
+        path = models_path or (_DEFAULT_MODELS_YAML if _DEFAULT_MODELS_YAML.exists() else Path("models.yaml"))
         cfg = _load_yaml(path)
 
-        self._global: dict[str, Any] = cfg.get("global", {})
-        profiles: dict[str, Any] = cfg.get("profiles", {})
+        self.profile = profile or cfg.get("profile", "ollama")
+        if self.profile == "groq":
+            self._roles: dict[str, Any] = cfg.get("groq_roles", {})
+            self.provider = "groq"
+        elif self.profile == "ollama":
+            self._roles = cfg.get("roles", {})
+            self.provider = "ollama"
+        elif self.profile == "fake":
+            self._roles = cfg.get("roles", {})
+            self.provider = "fake"
+        else:
+            raise ValueError(f"Unknown profile '{self.profile}'. Expected 'ollama', 'groq', or 'fake'.")
 
-        if profile not in profiles:
-            available = list(profiles.keys())
-            raise ValueError(
-                f"Profile '{profile}' not found in models.yaml. Available: {available}"
-            )
-
-        self._profile_cfg: dict[str, Any] = profiles[profile]
-        self._roles: dict[str, Any] = self._profile_cfg.get("roles", {})
         self._families: dict[str, str] = cfg.get("model_families", {})
+        self.groq_limits: dict[str, Any] = cfg.get("groq_limits", {})
         self._clients: dict[str, LLMClient] = {}
+        self.token_usage: dict[str, int] = {}
 
         self.validate_families()
 
-    # ------------------------------------------------------------------
-    # Family conflict validation
-    # ------------------------------------------------------------------
-
     def _family_of(self, model: str) -> str:
-        """Return the family name for *model*, defaulting to the model name itself."""
         return self._families.get(model, model)
 
     def validate_families(self) -> None:
-        """Raise FamilyConflictError if forbidden role pairs share a family."""
-        conflict_pairs = [
-            ("judge", "runtime"),
-            ("eval_verify", "eval_gen"),
-        ]
-        for role_a, role_b in conflict_pairs:
+        for role_a, role_b in [("judge", "runtime"), ("eval_verify", "eval_gen")]:
             cfg_a = self._roles.get(role_a)
             cfg_b = self._roles.get(role_b)
-            if cfg_a is None or cfg_b is None:
-                continue  # optional role absent – skip check
+            if not cfg_a or not cfg_b:
+                continue
             m_a = cfg_a.get("model", "")
             m_b = cfg_b.get("model", "")
             if m_a and m_b and self._family_of(m_a) == self._family_of(m_b):
                 raise FamilyConflictError(
                     f"Family conflict: roles '{role_a}' and '{role_b}' both use "
-                    f"family '{self._family_of(m_a)}' (models: {m_a!r}, {m_b!r}). "
-                    "Assign different model families to these roles in models.yaml."
+                    f"family '{self._family_of(m_a)}' (models: {m_a!r}, {m_b!r})."
                 )
 
-    # ------------------------------------------------------------------
-    # Role metadata accessors
-    # ------------------------------------------------------------------
-
     def get_model(self, role: str) -> str:
-        role_cfg = self._roles.get(role)
-        if role_cfg is None:
+        if role not in self._roles:
             raise KeyError(f"Role '{role}' not defined for profile '{self.profile}'")
-        return role_cfg["model"]
+        return self._roles[role]["model"]
 
-    def get_reasoning_effort(self, role: str) -> str | None:
-        role_cfg = self._roles.get(role, {})
-        return role_cfg.get("reasoning_effort")
-
-    def get_max_tokens(self, role: str) -> int:
-        role_cfg = self._roles.get(role, {})
-        return role_cfg.get("max_tokens", self._global.get("default_max_tokens", 2048))
-
-    def get_temperature(self, role: str) -> float:
-        role_cfg = self._roles.get(role, {})
-        return role_cfg.get("temperature", self._global.get("default_temperature", 0.2))
-
-    # ------------------------------------------------------------------
-    # Client factory (cached per provider)
-    # ------------------------------------------------------------------
-
-    def _make_client(self, provider: str) -> LLMClient:
-        if provider == "ollama":
-            base_url = self._profile_cfg.get("base_url", "http://localhost:11434")
-            return OllamaClient(base_url=base_url)
-        elif provider == "groq":
-            api_key = os.environ.get("GROQ_API_KEY", "")
-            base_url = self._profile_cfg.get("base_url", "https://api.groq.com/openai/v1")
-            return GroqClient(api_key=api_key, base_url=base_url)
-        elif provider == "fake":
-            return FakeClient()
-        else:
-            raise ValueError(f"Unknown provider: {provider!r}")
+    def get_reasoning_effort(self, role: str) -> str:
+        return self._roles.get(role, {}).get("reasoning_effort", "low")
 
     def get_client(self, role: str) -> LLMClient:
-        """Return (cached) LLMClient for the given role."""
-        provider = self._profile_cfg.get("provider", "ollama")
-        if provider not in self._clients:
-            self._clients[provider] = self._make_client(provider)
-        return self._clients[provider]
+        model = self.get_model(role)
+        cache_key = f"{self.provider}:{model}"
+        if cache_key not in self._clients:
+            if self.provider == "ollama":
+                self._clients[cache_key] = OllamaClient(model=model)
+            elif self.provider == "groq":
+                self._clients[cache_key] = GroqClient(model=model, api_key=os.environ.get("GROQ_API_KEY"))
+            else:
+                self._clients[cache_key] = FakeClient()
+        return self._clients[cache_key]
 
-    # ------------------------------------------------------------------
-    # Convenience: complete with correct model for a role
-    # ------------------------------------------------------------------
+    def record_usage(self, role: str, usage: LLMUsage) -> None:
+        self.token_usage[role] = self.token_usage.get(role, 0) + usage.total_tokens
 
     def complete(
         self,
         role: str,
-        messages: list[dict],
-        response_format: dict | None = None,
-        **kwargs,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.0,
+        json_schema: Optional[dict[str, Any]] = None,
     ) -> str:
         client = self.get_client(role)
-        model = self.get_model(role)
-        max_tokens = self.get_max_tokens(role)
-        temperature = self.get_temperature(role)
-        reasoning_effort = self.get_reasoning_effort(role)
-
-        kw: dict = dict(
-            model=model,
-            messages=messages,
-            max_tokens=max_tokens,
+        effort = self.get_reasoning_effort(role)
+        content, usage = client.chat(
+            messages,
             temperature=temperature,
+            json_schema=json_schema,
+            reasoning_effort=effort,
+            role=role,
         )
-        if reasoning_effort is not None:
-            kw["reasoning_effort"] = reasoning_effort
-        if response_format is not None:
-            kw["response_format"] = response_format
-        kw.update(kwargs)
+        self.record_usage(role, usage)
+        return content
 
-        return client.complete(**kw)
+    def chat_structured(
+        self,
+        role: str,
+        messages: list[dict[str, str]],
+        schema: Type[T],
+        *,
+        temperature: float = 0.0,
+        max_repair_attempts: int = 1,
+    ) -> T:
+        client = self.get_client(role)
+        effort = self.get_reasoning_effort(role)
+        result, usage = client.chat_structured(
+            messages,
+            schema,
+            temperature=temperature,
+            reasoning_effort=effort,
+            role=role,
+            max_repair_attempts=max_repair_attempts,
+        )
+        self.record_usage(role, usage)
+        return result

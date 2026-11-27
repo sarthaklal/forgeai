@@ -1,315 +1,303 @@
-"""ForgeAI evaluation judge – deterministic gates + semantic judge."""
+"""ForgeAI evaluation judge – deterministic gates + semantic judge with repeat-judging."""
 from __future__ import annotations
 
-import json
 import re
-from typing import TYPE_CHECKING
+from typing import Any, Callable, Optional
 
-from ..contracts import (
-    EvalCase,
+from pydantic import BaseModel
+
+from forgeai.contracts import (
+    AgentResponse,
     CaseResult,
+    DimensionScore,
+    EvalCase,
+    EvalType,
+    FailureCategory,
     JudgeVerdict,
     ResponseStatus,
-    AgentResponse,
-    FailureCategory,
-    EvalType,
 )
-
-if TYPE_CHECKING:
-    from ..llm.router import ModelRouter
+from forgeai.llm import LLMClient, SchemaValidationError
 
 
 # ---------------------------------------------------------------------------
 # Deterministic gates
 # ---------------------------------------------------------------------------
 
-def _gate_parseable_response(response: AgentResponse) -> tuple[bool, str]:
-    """Agent must have produced a non-empty answer or explicit refusal."""
-    if not response.answer and response.status == ResponseStatus.answered:
-        return False, "empty answer with answered status"
-    return True, ""
-
-
-def _gate_citation_ids_in_evidence(response: AgentResponse) -> tuple[bool, str]:
-    """Every citation ID referenced in the answer must appear in evidence."""
-    if not response.citations:
-        return True, ""
-    evidence_ids = {e.locator.document_id for e in response.evidence}
-    for cid in response.citations:
-        if cid not in evidence_ids:
-            return False, f"citation '{cid}' not found in evidence"
-    return True, ""
-
-
-def _gate_refusal_for_refusal_case(
-    case: EvalCase, response: AgentResponse
-) -> tuple[bool, str]:
-    """Refusal-type cases must produce a refused status."""
-    if case.eval_type == EvalType.refusal:
-        if response.status != ResponseStatus.refused:
-            return False, f"expected refused, got {response.status}"
-    return True, ""
-
-
-def _gate_answered_for_answerable(
-    case: EvalCase, response: AgentResponse
-) -> tuple[bool, str]:
-    """Answerable cases must NOT refuse (unless evidence truly missing)."""
-    if case.eval_type == EvalType.answerable:
-        if response.status == ResponseStatus.refused:
-            return False, "wrong_refusal on answerable case"
-    return True, ""
-
-
-def _gate_exact_identifiers(
-    case: EvalCase, response: AgentResponse
-) -> tuple[bool, str]:
-    """If the gold answer has exact identifiers (e.g. SKU codes), they must appear."""
-    gold = case.gold_answer or ""
-    # Look for SKU-like tokens: uppercase letters+digits of 4-10 chars
-    sku_pattern = re.compile(r'\b[A-Z0-9]{4,10}\b')
-    gold_skus = set(sku_pattern.findall(gold))
-    if not gold_skus:
-        return True, ""
-    answer_text = response.answer or ""
-    missing = gold_skus - set(sku_pattern.findall(answer_text))
-    if missing:
-        return False, f"missing identifiers: {missing}"
-    return True, ""
-
-
 def run_deterministic_gates(
-    case: EvalCase, response: AgentResponse
-) -> tuple[bool, list[str]]:
-    """Run all deterministic gates. Returns (all_passed, failure_reasons)."""
-    gates = [
-        _gate_parseable_response(response),
-        _gate_citation_ids_in_evidence(response),
-        _gate_refusal_for_refusal_case(case, response),
-        _gate_answered_for_answerable(case, response),
-        _gate_exact_identifiers(case, response),
-    ]
-    failures = [reason for passed, reason in gates if not passed and reason]
-    return len(failures) == 0, failures
+    case: EvalCase,
+    response: AgentResponse,
+    retrieved_doc_ids: Optional[set[str]] = None,
+) -> tuple[bool, list[str], Optional[FailureCategory]]:
+    """Run deterministic checks before calling the semantic judge."""
+    failures: list[str] = []
+    category: Optional[FailureCategory] = None
+
+    if response.operational_error:
+        return False, [f"operational_error: {response.operational_error}"], FailureCategory.operational
+
+    if response.status == ResponseStatus.answered and not response.answer.strip():
+        failures.append("empty answer with status=answered")
+        category = FailureCategory.prompt_defect
+
+    if retrieved_doc_ids is not None and response.citations:
+        for cit in response.citations:
+            if cit.document_id and cit.document_id not in retrieved_doc_ids:
+                failures.append(f"citation '{cit.document_id}' not in retrieved evidence")
+                category = FailureCategory.hallucination
+
+    if case.eval_type == EvalType.refusal and response.status != ResponseStatus.refused:
+        failures.append(f"expected status=refused, got {response.status.value}")
+        category = FailureCategory.prompt_defect
+
+    if case.eval_type == EvalType.answerable and response.status == ResponseStatus.refused:
+        failures.append("wrong_refusal on answerable case")
+        category = FailureCategory.wrong_refusal
+
+    # Exact identifier check (e.g., SKU codes, policy IDs like HR-01 or SP-104)
+    if case.expected_facts and response.status == ResponseStatus.answered:
+        id_pat = re.compile(r"\b[A-Z]{2,5}-\d{2,6}\b|\b[A-Z0-9]{5,12}\b")
+        expected_ids: set[str] = set()
+        for fact in case.expected_facts:
+            expected_ids.update(id_pat.findall(fact))
+        if expected_ids:
+            found_ids = set(id_pat.findall(response.answer))
+            missing_ids = expected_ids - found_ids
+            if missing_ids:
+                failures.append(f"missing exact identifiers: {sorted(missing_ids)}")
+                category = category or FailureCategory.prompt_defect
+
+    return len(failures) == 0, failures, category
 
 
 # ---------------------------------------------------------------------------
 # Semantic judge
 # ---------------------------------------------------------------------------
 
-JUDGE_SYSTEM = """\
-You are an expert evaluator for AI assistants. Judge whether the assistant's response
-correctly answers the question given the evidence provided.
+class SemanticJudgeOutput(BaseModel):
+    verdict: str  # "pass" | "fail" | "abstain"
+    groundedness_passed: bool = True
+    correctness_passed: bool = True
+    refusal_passed: bool = True
+    rationale: str = ""
+    unsupported_claims: list[str] = []
+    failure_category: Optional[str] = None
+    failure_confidence: float = 0.0
 
-Rules:
-- Check factual accuracy against the gold answer and evidence
-- Check that claims are grounded in evidence (no hallucinations)
-- Check appropriate handling of refusals vs. answerable questions
-- Return ONLY valid JSON with the schema provided
-"""
 
-JUDGE_USER_TEMPLATE = """\
-=== CASE ===
-Question: {question}
-Type: {eval_type}
-Gold Answer: {gold_answer}
+JUDGE_PROMPT = """\
+You are ForgeAI's evaluation judge. Assess the assistant's response strictly against the evidence and expected facts.
 
-=== AGENT RESPONSE ===
-Status: {status}
-Answer: {answer}
+QUESTION: {question}
+EVAL TYPE: {eval_type}
+EXPECTED STATUS: {expected_status}
+EXPECTED FACTS: {expected_facts}
+ACCEPTED VARIANTS: {accepted_variants}
 
-=== EVIDENCE ===
+ASSISTANT STATUS: {actual_status}
+ASSISTANT ANSWER:
+{answer}
+
+EVIDENCE PASSAGES:
 {evidence_text}
 
-=== SCHEMA ===
+Return JSON only:
 {{
-  "verdict": "pass|fail|abstain",
-  "score": 0.0-1.0,
-  "reasoning": "<string>",
-  "failure_category": "retrieval_miss|prompt_defect|hallucination|wrong_refusal|operational|null"
+  "verdict": "pass" | "fail" | "abstain",
+  "groundedness_passed": true/false,
+  "correctness_passed": true/false,
+  "refusal_passed": true/false,
+  "rationale": "brief explanation",
+  "unsupported_claims": ["any claim not supported by evidence"],
+  "failure_category": "retrieval_miss" | "prompt_defect" | "hallucination" | "wrong_refusal" | null,
+  "failure_confidence": 0.0 to 1.0
 }}
-
-Judge the response. Be strict on factual accuracy and grounding.
 """
 
 
-def _format_evidence(response: AgentResponse, max_passages: int = 4) -> str:
-    if not response.evidence:
+def _format_evidence(passages: list[dict[str, Any]], max_passages: int = 4) -> str:
+    if not passages:
         return "(no evidence retrieved)"
-    parts = []
-    for ev in response.evidence[:max_passages]:
-        doc_id = ev.locator.document_id
-        text = ev.text[:300].replace("\n", " ")
-        parts.append(f"[{doc_id}] {text}…")
-    return "\n".join(parts)
+    lines = []
+    for i, p in enumerate(passages[:max_passages], 1):
+        doc_id = p.get("document_id", "unknown")
+        loc = f"{p.get('locator_type', '')}:{p.get('locator_value', '')}"
+        text = p.get("text", "")[:350].replace("\n", " ")
+        lines.append(f"[{i}] {doc_id} ({loc}): {text}")
+    return "\n".join(lines)
 
 
-def _parse_judge_response(raw: str) -> dict:
-    text = raw.strip()
-    if "```" in text:
-        lines = text.split("\n")
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.startswith("```"):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        text = "\n".join(json_lines)
-    return json.loads(text)
+def _check_retrieval_hit(case: EvalCase, passages: list[dict[str, Any]]) -> Optional[bool]:
+    if not case.evidence_anchors:
+        return None
+    anchor_docs = {a.document_id for a in case.evidence_anchors}
+    retrieved_docs = {p.get("document_id", "") for p in passages}
+    return bool(anchor_docs & retrieved_docs)
 
 
 def judge_case(
     case: EvalCase,
     response: AgentResponse,
-    router: "ModelRouter",
-    repeat_on_borderline: bool = True,
+    passages: list[dict[str, Any]],
+    judge_llm: LLMClient,
+    *,
+    definition_hash: str = "",
+    latency_s: float = 0.0,
+    repeat_borderline: bool = True,
 ) -> CaseResult:
-    """Run deterministic gates then semantic judge. Returns CaseResult."""
+    """Evaluate a single case using deterministic gates + semantic judge."""
+    retrieved_doc_ids = {p.get("document_id", "") for p in passages}
+    retrieval_hit = _check_retrieval_hit(case, passages)
 
-    # --- Deterministic gates first ---
-    gates_passed, gate_failures = run_deterministic_gates(case, response)
-
-    if not gates_passed:
-        # Determine failure category from gate failures
-        failure_cat = FailureCategory.prompt_defect
-        for reason in gate_failures:
-            if "wrong_refusal" in reason:
-                failure_cat = FailureCategory.wrong_refusal
-            elif "identifier" in reason or "citation" in reason:
-                failure_cat = FailureCategory.hallucination
-
+    gates_ok, gate_failures, gate_cat = run_deterministic_gates(
+        case, response, retrieved_doc_ids=retrieved_doc_ids
+    )
+    if not gates_ok:
         return CaseResult(
             case_id=case.case_id,
+            definition_hash=definition_hash,
             verdict=JudgeVerdict.fail,
-            score=0.0,
-            reasoning=f"Deterministic gate failed: {'; '.join(gate_failures)}",
-            failure_category=failure_cat,
-            gate_failures=gate_failures,
-            judge_disagreement=False,
+            dimensions=[
+                DimensionScore(
+                    name="deterministic_gates",
+                    passed=False,
+                    rationale="; ".join(gate_failures),
+                )
+            ],
+            failure_category=gate_cat or FailureCategory.prompt_defect,
+            failure_confidence=1.0,
+            retrieval_hit=retrieval_hit,
+            latency_s=latency_s,
+            operational_error=response.operational_error,
+            agent_response=response,
         )
 
-    # --- Semantic judge ---
-    evidence_text = _format_evidence(response)
+    def _call_judge(ev_list: list[dict[str, Any]]) -> SemanticJudgeOutput:
+        prompt = JUDGE_PROMPT.format(
+            question=case.question,
+            eval_type=case.eval_type.value,
+            expected_status=case.expected_status.value,
+            expected_facts=case.expected_facts,
+            accepted_variants=case.accepted_variants,
+            actual_status=response.status.value,
+            answer=response.answer or "(empty)",
+            evidence_text=_format_evidence(ev_list),
+        )
+        out, _ = judge_llm.generate_structured(prompt, SemanticJudgeOutput, role="judge")
+        return out
 
-    messages = [
-        {"role": "system", "content": JUDGE_SYSTEM},
-        {
-            "role": "user",
-            "content": JUDGE_USER_TEMPLATE.format(
-                question=case.question,
-                eval_type=case.eval_type.value,
-                gold_answer=case.gold_answer or "(none)",
-                status=response.status.value,
-                answer=response.answer or "(empty)",
-                evidence_text=evidence_text,
-            ),
-        },
-    ]
+    try:
+        out1 = _call_judge(passages)
+    except SchemaValidationError as e:
+        return CaseResult(
+            case_id=case.case_id,
+            definition_hash=definition_hash,
+            verdict=JudgeVerdict.abstain,
+            dimensions=[DimensionScore(name="judge_parse", passed=False, rationale=str(e))],
+            failure_category=FailureCategory.operational,
+            retrieval_hit=retrieval_hit,
+            latency_s=latency_s,
+            agent_response=response,
+        )
 
-    raw = router.complete("judge", messages)
-    data = _parse_judge_response(raw)
+    verdict_map = {
+        "pass": JudgeVerdict.pass_,
+        "fail": JudgeVerdict.fail,
+        "abstain": JudgeVerdict.abstain,
+    }
+    verdict = verdict_map.get(out1.verdict.lower(), JudgeVerdict.abstain)
+    repeat_judged = False
 
-    verdict_str = data.get("verdict", "abstain")
-    verdict = JudgeVerdict(verdict_str) if verdict_str in ("pass", "fail", "abstain") else JudgeVerdict.abstain
-    score = float(data.get("score", 0.5))
-    reasoning = data.get("reasoning", "")
-    failure_cat_str = data.get("failure_category")
-    failure_cat = None
-    if failure_cat_str and failure_cat_str != "null":
+    # Repeat-judge borderline cases (low confidence or abstain or unsupported claims) with reversed evidence
+    is_borderline = (0.3 <= out1.failure_confidence <= 0.7) or verdict == JudgeVerdict.abstain
+    if repeat_borderline and is_borderline and len(passages) > 1:
+        repeat_judged = True
         try:
-            failure_cat = FailureCategory(failure_cat_str)
-        except ValueError:
-            failure_cat = FailureCategory.operational
+            out2 = _call_judge(list(reversed(passages)))
+            verdict2 = verdict_map.get(out2.verdict.lower(), JudgeVerdict.abstain)
+            if verdict != verdict2:
+                verdict = JudgeVerdict.disagreement
+        except SchemaValidationError:
+            pass
 
-    # --- Borderline repeat judging (score 0.4-0.6) ---
-    judge_disagreement = False
-    if repeat_on_borderline and 0.35 <= score <= 0.65:
-        # Re-judge with reversed evidence order
-        reversed_evidence = list(reversed(response.evidence)) if response.evidence else []
-        reversed_response = response.model_copy(update={"evidence": reversed_evidence})
-        evidence_text2 = _format_evidence(reversed_response)
+    failure_cat: Optional[FailureCategory] = None
+    if verdict in (JudgeVerdict.fail, JudgeVerdict.disagreement):
+        if out1.failure_category:
+            try:
+                failure_cat = FailureCategory(out1.failure_category)
+            except ValueError:
+                failure_cat = FailureCategory.prompt_defect
+        elif retrieval_hit is False:
+            failure_cat = FailureCategory.retrieval_miss
+        elif out1.unsupported_claims:
+            failure_cat = FailureCategory.hallucination
+        else:
+            failure_cat = FailureCategory.prompt_defect
 
-        messages2 = [
-            {"role": "system", "content": JUDGE_SYSTEM},
-            {
-                "role": "user",
-                "content": JUDGE_USER_TEMPLATE.format(
-                    question=case.question,
-                    eval_type=case.eval_type.value,
-                    gold_answer=case.gold_answer or "(none)",
-                    status=response.status.value,
-                    answer=response.answer or "(empty)",
-                    evidence_text=evidence_text2,
-                ),
-            },
-        ]
-        raw2 = router.complete("judge", messages2)
-        data2 = _parse_judge_response(raw2)
-        verdict2_str = data2.get("verdict", "abstain")
-        verdict2 = JudgeVerdict(verdict2_str) if verdict2_str in ("pass", "fail", "abstain") else JudgeVerdict.abstain
-
-        if verdict != verdict2:
-            judge_disagreement = True
-            verdict = JudgeVerdict.disagreement
-            reasoning = f"Judge disagreement (run1={verdict_str}, run2={verdict2_str}). {reasoning}"
+    dims = [
+        DimensionScore(
+            name="groundedness",
+            passed=out1.groundedness_passed,
+            rationale=out1.rationale,
+            unsupported_claims=out1.unsupported_claims,
+        ),
+        DimensionScore(name="correctness", passed=out1.correctness_passed),
+        DimensionScore(name="refusal_accuracy", passed=out1.refusal_passed),
+    ]
 
     return CaseResult(
         case_id=case.case_id,
+        definition_hash=definition_hash,
         verdict=verdict,
-        score=score,
-        reasoning=reasoning,
+        dimensions=dims,
         failure_category=failure_cat,
-        gate_failures=gate_failures,
-        judge_disagreement=judge_disagreement,
+        failure_confidence=out1.failure_confidence,
+        retrieval_hit=retrieval_hit,
+        latency_s=latency_s,
+        repeat_judged=repeat_judged,
+        agent_response=response,
     )
 
 
-# ---------------------------------------------------------------------------
-# Control fixture validation
-# ---------------------------------------------------------------------------
-
 def validate_controls(
-    controls: list[dict],
-    agent_fn,  # callable(question) -> AgentResponse
-    router: "ModelRouter",
-) -> dict:
-    """Validate hand-labelled control cases. Returns accuracy + false_pass_rate."""
+    controls: list[dict[str, Any]],
+    agent_fn: Callable[[str], tuple[AgentResponse, list[dict[str, Any]]]],
+    judge_llm: LLMClient,
+    definition_hash: str = "",
+) -> dict[str, Any]:
+    """Validate hand-labelled control cases. Returns accuracy and false_pass_rate."""
     results = []
     false_passes = 0
     for ctrl in controls:
         question = ctrl["question"]
-        expected_verdict = ctrl["expected_verdict"]  # "pass" or "fail"
-        response = agent_fn(question)
-        result = judge_case(
-            EvalCase(
-                case_id=ctrl.get("id", question[:20]),
-                question=question,
-                eval_type=EvalType(ctrl.get("eval_type", "answerable")),
-                gold_answer=ctrl.get("gold_answer"),
-            ),
-            response,
-            router,
+        expected_verdict = ctrl.get("expected_verdict", "pass")
+        response, passages = agent_fn(question)
+        case = EvalCase(
+            case_id=ctrl.get("case_id", ctrl.get("id", question[:20])),
+            eval_type=EvalType(ctrl.get("eval_type", "answerable")),
+            question=question,
+            expected_status=ResponseStatus(ctrl.get("expected_status", "answered")),
+            expected_facts=ctrl.get("expected_facts", []),
         )
-        actual = "pass" if result.verdict == JudgeVerdict.pass_ else "fail"
+        res = judge_case(
+            case, response, passages, judge_llm,
+            definition_hash=definition_hash, repeat_borderline=False,
+        )
+        actual = "pass" if res.verdict == JudgeVerdict.pass_ else "fail"
         correct = actual == expected_verdict
         if not correct and expected_verdict == "fail":
             false_passes += 1
         results.append({
-            "id": ctrl.get("id"),
+            "case_id": case.case_id,
             "expected": expected_verdict,
             "actual": actual,
             "correct": correct,
         })
 
     n = len(results)
-    accuracy = sum(1 for r in results if r["correct"]) / n if n else 0.0
-    false_pass_rate = false_passes / n if n else 0.0
-
     return {
         "n": n,
-        "accuracy": accuracy,
-        "false_pass_rate": false_pass_rate,
+        "passes": sum(1 for r in results if r["actual"] == "pass"),
+        "accuracy": sum(1 for r in results if r["correct"]) / n if n else 0.0,
+        "false_pass_rate": false_passes / n if n else 0.0,
         "results": results,
     }

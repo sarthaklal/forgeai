@@ -68,6 +68,7 @@ class StopReason(str, Enum):
     iterations_exhausted = "iterations_exhausted"
     no_fix_available = "no_fix_available"
     budget_exceeded = "budget_exceeded"
+    paused_quota = "paused_quota"
     operational_failure = "operational_failure"
 
 
@@ -165,6 +166,8 @@ class AgentDefinition(BaseModel):
     definition_hash: str = ""
     prompt_hash: str = ""
     runtime_model: str
+    provider: str = "ollama"
+    reasoning_effort: Optional[str] = None
     system_prompt: str
     source_manifest: str                   # relative path to manifest
     chunking: dict[str, Any] = Field(default_factory=dict)
@@ -321,11 +324,16 @@ class Scorecard(BaseModel):
 class RunManifest(BaseModel):
     schema_version: str = "1.0"
     run_id: str
+    agent_id: str = ""
+    profile: str = "ollama"
+    demo_mode: bool = False
     runtime_model: str
     judge_model: str
     runtime_model_digest: str = ""
     judge_model_digest: str = ""
     prompt_files: dict[str, str] = Field(default_factory=dict)   # name -> sha256
+    token_usage: dict[str, int] = Field(default_factory=dict)
+    repair_iterations: list[dict[str, Any]] = Field(default_factory=list)
     stop_status: StopReason
     wall_time_s: float = 0.0
     budget_s: Optional[float] = None

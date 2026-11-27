@@ -1,238 +1,185 @@
-"""ForgeAI optimization – critic, patch, rollback loop."""
+"""ForgeAI optimization – critic, patch, and noise-aware rollback loop."""
 from __future__ import annotations
 
+import difflib
 import json
-from typing import TYPE_CHECKING
+import time
+from typing import Callable
 
-from ..contracts import (
-    CaseResult,
-    JudgeVerdict,
-    FailureCategory,
-    PromotionDecision,
-    PatchRecord,
-    Scorecard,
+from pydantic import BaseModel
+
+from forgeai.contracts import (
     AgentDefinition,
+    CaseResult,
+    FailureCategory,
+    JudgeVerdict,
+    PatchRecord,
+    PromotionDecision,
+    Scorecard,
 )
-
-if TYPE_CHECKING:
-    from ..llm.router import ModelRouter
+from forgeai.llm import LLMClient, SchemaValidationError
 
 
-# ---------------------------------------------------------------------------
-# Failure analysis
-# ---------------------------------------------------------------------------
+class CriticPatchOutput(BaseModel):
+    root_cause_summary: str
+    primary_category: str = "prompt_defect"
+    patch_instructions: str = ""
+    patched_system_prompt: str
 
-CRITIC_SYSTEM = """\
-You are a prompt engineer reviewing failures from an AI assistant.
-Analyze the failure cases and produce a targeted patch to the system prompt.
-Return ONLY valid JSON.
-"""
 
-CRITIC_USER_TEMPLATE = """\
-=== CURRENT SYSTEM PROMPT ===
+CRITIC_PROMPT = """\
+You are ForgeAI's prompt critic and repair engineer.
+
+CURRENT SYSTEM PROMPT:
 {system_prompt}
 
-=== FAILURES (sample) ===
+FAILING CASES (sample):
 {failures_json}
 
-=== SCHEMA ===
+Analyze the root causes and produce a targeted patch to the system prompt.
+Return JSON only:
 {{
-  "root_cause_summary": "<string>",
-  "primary_category": "retrieval_miss|prompt_defect|hallucination|wrong_refusal|operational",
-  "patch_instructions": "<string – what to change in the system prompt>",
-  "patched_system_prompt": "<full updated system prompt>"
+  "root_cause_summary": "concise diagnosis",
+  "primary_category": "retrieval_miss" | "prompt_defect" | "hallucination" | "wrong_refusal",
+  "patch_instructions": "what changed and why",
+  "patched_system_prompt": "complete updated system prompt"
 }}
-
-Analyze the failures. If retrieval_miss, suggest prompt changes to handle missing evidence gracefully.
-If prompt_defect, fix unclear instructions. If hallucination, add grounding constraints.
-If wrong_refusal, clarify what the agent SHOULD answer.
 """
-
-PATCH_SYSTEM = """\
-You are a prompt engineer. Apply the specified patch to produce an improved system prompt.
-Return ONLY valid JSON.
-"""
-
-
-def _categorize_failures(results: list[CaseResult]) -> dict[str, int]:
-    cats: dict[str, int] = {}
-    for r in results:
-        if r.failure_category:
-            k = r.failure_category.value
-            cats[k] = cats.get(k, 0) + 1
-    return cats
 
 
 def _format_failures(results: list[CaseResult], max_cases: int = 5) -> str:
-    failures = [r for r in results if r.verdict == JudgeVerdict.fail][:max_cases]
+    failing = [r for r in results if r.verdict != JudgeVerdict.pass_][:max_cases]
     items = []
-    for f in failures:
+    for r in failing:
         items.append({
-            "case_id": f.case_id,
-            "reasoning": f.reasoning,
-            "failure_category": f.failure_category.value if f.failure_category else None,
-            "gate_failures": f.gate_failures,
+            "case_id": r.case_id,
+            "verdict": r.verdict.value,
+            "failure_category": r.failure_category.value if r.failure_category else None,
+            "dimensions": [d.model_dump() for d in r.dimensions if not d.passed],
         })
     return json.dumps(items, indent=2)
 
 
-# ---------------------------------------------------------------------------
-# Critic + patch
-# ---------------------------------------------------------------------------
-
 def run_critic(
     agent_def: AgentDefinition,
     dev_results: list[CaseResult],
-    router: "ModelRouter",
-) -> dict:
-    """Run critic to analyze failures and produce a patch plan."""
-    failures_json = _format_failures(dev_results)
-    messages = [
-        {"role": "system", "content": CRITIC_SYSTEM},
-        {
-            "role": "user",
-            "content": CRITIC_USER_TEMPLATE.format(
-                system_prompt=agent_def.system_prompt,
-                failures_json=failures_json,
-            ),
-        },
-    ]
-    raw = router.complete("critic", messages)
-
-    text = raw.strip()
-    if "```" in text:
-        lines = text.split("\n")
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.startswith("```"):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        text = "\n".join(json_lines)
-
-    return json.loads(text)
+    critic_llm: LLMClient,
+) -> CriticPatchOutput:
+    prompt = CRITIC_PROMPT.format(
+        system_prompt=agent_def.system_prompt,
+        failures_json=_format_failures(dev_results),
+    )
+    out, _ = critic_llm.generate_structured(prompt, CriticPatchOutput, role="critic")
+    return out
 
 
 def apply_patch(
     agent_def: AgentDefinition,
-    patch_data: dict,
-    iteration: int,
-) -> tuple[AgentDefinition, PatchRecord]:
-    """Apply the patch to produce a new AgentDefinition and record it."""
-    new_prompt = patch_data.get("patched_system_prompt", agent_def.system_prompt)
+    patch_out: CriticPatchOutput,
+) -> tuple[AgentDefinition, str]:
     old_prompt = agent_def.system_prompt
-
-    patched = agent_def.model_copy(update={"system_prompt": new_prompt})
-
-    record = PatchRecord(
-        iteration=iteration,
-        root_cause_summary=patch_data.get("root_cause_summary", ""),
-        primary_category=FailureCategory(
-            patch_data.get("primary_category", "prompt_defect")
-        ),
-        patch_instructions=patch_data.get("patch_instructions", ""),
-        prompt_before=old_prompt,
-        prompt_after=new_prompt,
+    new_prompt = patch_out.patched_system_prompt or old_prompt
+    diff = "\n".join(
+        difflib.unified_diff(
+            old_prompt.splitlines(),
+            new_prompt.splitlines(),
+            fromfile="before",
+            tofile="after",
+            lineterm="",
+        )
     )
+    patched = agent_def.model_copy(update={"system_prompt": new_prompt})
+    patched.compute_hashes()
+    return patched, diff
 
-    return patched, record
-
-
-# ---------------------------------------------------------------------------
-# Noise-aware promotion
-# ---------------------------------------------------------------------------
 
 def evaluate_promotion(
-    before_scorecard: Scorecard,
-    after_scorecard: Scorecard,
-    patch_record: PatchRecord,
+    before_results: list[CaseResult],
+    after_results: list[CaseResult],
+    primary_category: FailureCategory,
 ) -> PromotionDecision:
-    """Decide whether to promote, rollback, or mark inconclusive.
-
-    Rules (from plan-5.md §6):
-    - Promote if: net pass gain >= 2 OR (fixes critical failure AND no regression)
-    - Rollback if: net pass delta <= -1 OR inconclusive after max iterations
-    - Inconclusive if: net pass gain == 1 and no critical fix
+    """Noise-aware promotion rule (plan-5.md §6):
+    - Promote if net pass gain >= 2 OR (fixes critical failure with >= 1 gain and 0 critical regressions)
+    - Rollback if net pass gain <= 0 or regression occurs
+    - Inconclusive if gain == 1 without critical fix
     """
-    net_gain = after_scorecard.passes - before_scorecard.passes
-    is_critical = patch_record.primary_category in (
-        FailureCategory.hallucination,
-        FailureCategory.wrong_refusal,
-    )
-    has_regression = after_scorecard.fails > before_scorecard.fails
+    before_passes = sum(1 for r in before_results if r.verdict == JudgeVerdict.pass_)
+    after_passes = sum(1 for r in after_results if r.verdict == JudgeVerdict.pass_)
+    net_gain = after_passes - before_passes
 
+    before_crit = sum(
+        1 for r in before_results
+        if r.failure_category in (FailureCategory.hallucination, FailureCategory.wrong_refusal)
+    )
+    after_crit = sum(
+        1 for r in after_results
+        if r.failure_category in (FailureCategory.hallucination, FailureCategory.wrong_refusal)
+    )
+    crit_regressions = max(0, after_crit - before_crit)
+
+    if crit_regressions > 0 or net_gain <= 0:
+        return PromotionDecision.rolled_back
     if net_gain >= 2:
         return PromotionDecision.promoted
-    if is_critical and net_gain >= 1 and not has_regression:
+    is_critical_fix = primary_category in (FailureCategory.hallucination, FailureCategory.wrong_refusal)
+    if is_critical_fix and after_crit < before_crit:
         return PromotionDecision.promoted
-    if net_gain <= -1 or (net_gain == 0 and not is_critical):
-        return PromotionDecision.rolled_back
     return PromotionDecision.inconclusive
 
-
-# ---------------------------------------------------------------------------
-# Full repair loop
-# ---------------------------------------------------------------------------
 
 def run_repair_loop(
     agent_def: AgentDefinition,
     dev_results: list[CaseResult],
-    re_eval_fn,  # callable(agent_def) -> (list[CaseResult], Scorecard)
-    router: "ModelRouter",
+    re_eval_fn: Callable[[AgentDefinition], tuple[list[CaseResult], Scorecard]],
+    critic_llm: LLMClient,
+    *,
     max_iterations: int = 3,
-    start_scorecard: Scorecard | None = None,
-) -> tuple[AgentDefinition, list[PatchRecord], list[dict]]:
-    """Run the critic-patch-rollback loop.
-
-    Returns (best_agent_def, patch_records, iteration_history).
-    """
+) -> tuple[AgentDefinition, list[CaseResult], list[PatchRecord]]:
+    """Run bounded critic-patch-rollback loop."""
     best_agent = agent_def
     best_results = dev_results
-    patch_records: list[PatchRecord] = []
-    history: list[dict] = []
-
-    # Build initial scorecard if not provided
-    if start_scorecard is None:
-        from ..reporting import build_scorecard
-        current_scorecard = build_scorecard(dev_results, split="dev")
-    else:
-        current_scorecard = start_scorecard
+    patches: list[PatchRecord] = []
 
     for i in range(1, max_iterations + 1):
-        # Check if already passing well
-        if current_scorecard.pass_rate >= 0.9:
+        before_passes = sum(1 for r in best_results if r.verdict == JudgeVerdict.pass_)
+        if len(best_results) > 0 and before_passes / len(best_results) >= 0.9:
+            break
+        if all(r.verdict == JudgeVerdict.pass_ for r in best_results):
             break
 
-        failing = [r for r in best_results if r.verdict == JudgeVerdict.fail]
-        if not failing:
+        t0 = time.perf_counter()
+        try:
+            patch_out = run_critic(best_agent, best_results, critic_llm)
+        except SchemaValidationError:
             break
 
-        # Run critic
-        patch_data = run_critic(best_agent, best_results, router)
-        patched_agent, record = apply_patch(best_agent, patch_data, iteration=i)
-        patch_records.append(record)
+        try:
+            cat = FailureCategory(patch_out.primary_category)
+        except ValueError:
+            cat = FailureCategory.prompt_defect
 
-        # Re-evaluate
-        new_results, new_scorecard = re_eval_fn(patched_agent)
+        patched_agent, diff = apply_patch(best_agent, patch_out)
+        new_results, _ = re_eval_fn(patched_agent)
+        after_passes = sum(1 for r in new_results if r.verdict == JudgeVerdict.pass_)
+        decision = evaluate_promotion(best_results, new_results, cat)
 
-        # Decide
-        decision = evaluate_promotion(current_scorecard, new_scorecard, record)
-
-        history.append({
-            "iteration": i,
-            "pass_rate": new_scorecard.pass_rate,
-            "decision": decision.value,
-            "net_gain": new_scorecard.passes - current_scorecard.passes,
-        })
+        patches.append(
+            PatchRecord(
+                iteration=i,
+                failure_cluster=patch_out.root_cause_summary,
+                failure_category=cat,
+                diff=diff[:1000],
+                before_pass_count=before_passes,
+                after_pass_count=after_passes,
+                decision=decision,
+                time_s=round(time.perf_counter() - t0, 2),
+            )
+        )
 
         if decision == PromotionDecision.promoted:
             best_agent = patched_agent
             best_results = new_results
-            current_scorecard = new_scorecard
         elif decision == PromotionDecision.rolled_back:
             break
-        # inconclusive: continue loop but don't promote
 
-    return best_agent, patch_records, history
+    return best_agent, best_results, patches

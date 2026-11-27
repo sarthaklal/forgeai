@@ -1,194 +1,234 @@
-"""ForgeAI intake – brief interview and groundability assessment."""
+"""ForgeAI intake module – interviewer, groundability, and requirements extraction."""
 from __future__ import annotations
 
+import hashlib
 import json
-import textwrap
-from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import Any, Optional
 
-from .contracts import (
+from pydantic import BaseModel
+
+from forgeai.contracts import (
     CoverageStatus,
+    IntakeQuestion,
     Requirements,
-    GroundabilityReport,
     TopicCoverage,
 )
-
-if TYPE_CHECKING:
-    from .llm.router import ModelRouter
-    from .retrieval import Retriever
+from forgeai.llm import LLMClient, SchemaValidationError
 
 
-# ---------------------------------------------------------------------------
-# Prompt loaders
-# ---------------------------------------------------------------------------
+INTAKE_PROMPT = """\
+You are ForgeAI's intake interviewer. Your job is to extract precise, actionable requirements from the brief below.
 
-def _load_prompt(name: str) -> str:
-    prompts_dir = Path(__file__).parent.parent.parent / "prompts"
-    path = prompts_dir / name
-    if path.exists():
-        return path.read_text()
-    return ""  # graceful degradation
-
-
-# ---------------------------------------------------------------------------
-# Intake interview
-# ---------------------------------------------------------------------------
-
-INTAKE_SYSTEM = """\
-You are a requirements analyst for an AI assistant factory.
-Your job: given a brief description of a domain assistant, extract structured requirements.
-Return ONLY valid JSON matching the schema provided.
-"""
-
-INTAKE_USER_TEMPLATE = """\
-=== BRIEF ===
+BRIEF:
 {brief}
 
-=== SCHEMA ===
-{{
-  "domain": "<string>",
-  "persona": "<string>",
-  "task_description": "<string>",
-  "in_scope_topics": ["<string>", ...],
-  "out_of_scope_topics": ["<string>", ...],
-  "must_refuse_patterns": ["<string>", ...],
-  "tool_requirements": ["<string>", ...],
-  "language": "<string>",
-  "tone": "<string>",
-  "max_response_length": <int>,
-  "citation_required": <bool>
-}}
+DOCUMENT INVENTORY:
+{inventory}
 
-Extract requirements from the brief. Be thorough and specific.
+Extract:
+1. scope – what the agent will do (one sentence)
+2. audience – who will use it
+3. tone – e.g. formal, helpful, concise
+4. allowed_tasks – list of things the agent must handle
+5. required_topics – list of factual topics the agent must answer
+6. must_refuse – list of request types the agent must refuse
+7. questions – up to 5 clarifying questions (only for genuinely ambiguous points that change scope, refusal, or tool use)
+8. assumptions – conservative defaults for anything not specified
+
+Respond with JSON only.
+"""
+
+GROUNDABILITY_PROMPT = """\
+You are ForgeAI's groundability assessor.
+
+REQUIREMENT: "{topic}"
+
+RETRIEVED EVIDENCE (from the document corpus):
+{evidence}
+
+Classify coverage as one of:
+- document_supported: strong verbatim evidence exists
+- tool_supported: a tool (csv_lookup, calculator, current_date, weather) can supply the answer
+- partial: some evidence exists but incomplete
+- missing: no relevant evidence found
+- conflicting: contradictory passages found
+
+Also extract:
+- evidence_spans: list of {{document_id, locator, span}} (verbatim text from evidence, max 3)
+- tool_dependency: tool ID if tool_supported, else null
+- notes: brief explanation
+
+Respond with JSON only.
 """
 
 
-def run_intake(brief: str, router: "ModelRouter") -> Requirements:
-    """Run the intake interview and return structured Requirements."""
-    prompt_override = _load_prompt("intake.md")
+class IntakeResult(BaseModel):
+    scope: str
+    audience: str
+    tone: str
+    allowed_tasks: list[str] = []
+    required_topics: list[str] = []
+    must_refuse: list[str] = []
+    questions: list[dict[str, str]] = []
+    assumptions: list[str] = []
 
-    messages = [
-        {"role": "system", "content": prompt_override or INTAKE_SYSTEM},
-        {"role": "user", "content": INTAKE_USER_TEMPLATE.format(brief=brief)},
+
+class GroundabilityResult(BaseModel):
+    status: str
+    evidence_spans: list[dict[str, Any]] = []
+    tool_dependency: Optional[str] = None
+    notes: str = ""
+
+
+def _brief_hash(brief_text: str) -> str:
+    return hashlib.sha256(brief_text.encode()).hexdigest()[:16]
+
+
+def _inventory_summary(manifest_data: dict[str, Any]) -> str:
+    files = manifest_data.get("files", [])
+    if not files:
+        return "(no files indexed)"
+    lines = []
+    for f in files:
+        warnings = f.get("parser_warnings", [])
+        w = f" [WARN: {warnings[0]}]" if warnings else ""
+        lines.append(f"  - {f['path']} ({f['record_count']} passages){w}")
+    return "\n".join(lines)
+
+
+def run_intake(
+    brief: str,
+    manifest: dict[str, Any],
+    llm: LLMClient,
+    *,
+    unattended: bool = False,
+    prefilled_answers: Optional[dict[str, str]] = None,
+) -> Requirements:
+    """Run the intake interviewer. In interactive mode, asks up to 5 questions."""
+    inventory_text = _inventory_summary(manifest)
+    prompt = INTAKE_PROMPT.format(brief=brief, inventory=inventory_text)
+
+    try:
+        result, _ = llm.generate_structured(prompt, IntakeResult, role="intake")
+    except SchemaValidationError as e:
+        result = IntakeResult(
+            scope="(intake parsing failed – see logs)",
+            audience="unknown",
+            tone="neutral",
+            assumptions=[f"Intake LLM error: {e}"],
+        )
+
+    questions: list[IntakeQuestion] = []
+    for i, q_dict in enumerate(result.questions[:5]):
+        q_text = q_dict.get("question", "")
+        if not q_text:
+            continue
+        answered = False
+        answer = ""
+        skipped = False
+
+        if prefilled_answers and q_text in prefilled_answers:
+            answer = prefilled_answers[q_text]
+            answered = True
+        elif not unattended:
+            try:
+                print(f"\n[Question {i+1}] {q_text}")
+                answer = input("Your answer (Enter to skip): ").strip()
+                if answer:
+                    answered = True
+                else:
+                    skipped = True
+            except (EOFError, KeyboardInterrupt):
+                skipped = True
+                unattended = True
+        else:
+            skipped = True
+
+        questions.append(
+            IntakeQuestion(
+                question=q_text,
+                priority=q_dict.get("priority", "other"),
+                answered=answered,
+                answer=answer,
+                skipped=skipped,
+            )
+        )
+
+    # Seed required_topics with TopicCoverage stubs so groundability can assess them
+    initial_topics = [
+        TopicCoverage(topic=t, status=CoverageStatus.partial)
+        for t in result.required_topics
     ]
 
-    raw = router.complete("intake", messages)
-
-    # Extract JSON from markdown code fences if present
-    text = raw.strip()
-    if "```" in text:
-        lines = text.split("\n")
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.startswith("```"):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        text = "\n".join(json_lines)
-
-    data = json.loads(text)
-    return Requirements(**data)
-
-
-# ---------------------------------------------------------------------------
-# Groundability assessment
-# ---------------------------------------------------------------------------
-
-GROUNDABILITY_SYSTEM = """\
-You are a groundability analyst. Given requirements and a list of retrieved document chunks,
-assess which topics have sufficient evidence and which are missing.
-Return ONLY valid JSON.
-"""
-
-GROUNDABILITY_USER_TEMPLATE = """\
-=== REQUIREMENTS ===
-{requirements_json}
-
-=== SAMPLE EVIDENCE (top chunks per topic) ===
-{evidence_summary}
-
-=== SCHEMA ===
-{{
-  "overall_status": "document_supported|partial|missing",
-  "coverage": [
-    {{
-      "topic": "<string>",
-      "status": "document_supported|tool_supported|partial|missing|conflicting",
-      "evidence_count": <int>,
-      "notes": "<string>"
-    }}
-  ],
-  "missing_topics": ["<string>", ...],
-  "recommendation": "<string>"
-}}
-"""
+    return Requirements(
+        brief_hash=_brief_hash(brief),
+        scope=result.scope,
+        audience=result.audience,
+        tone=result.tone,
+        allowed_tasks=result.allowed_tasks,
+        required_topics=initial_topics,
+        must_refuse=result.must_refuse,
+        questions=questions,
+        assumptions=result.assumptions,
+        unattended=unattended,
+    )
 
 
 def run_groundability(
     requirements: Requirements,
-    retriever: "Retriever",
-    router: "ModelRouter",
-    top_k: int = 3,
-) -> GroundabilityReport:
-    """Assess how well the indexed documents cover the stated requirements."""
-
-    # Gather sample evidence for each in-scope topic
-    evidence_parts: list[str] = []
-    for topic in requirements.in_scope_topics[:10]:  # limit to 10 topics
-        passages = retriever.retrieve(topic, top_k=top_k)
-        snippets = []
-        for p in passages:
-            snippet = p.text[:200].replace("\n", " ")
-            snippets.append(f"  [{p.locator.document_id}] {snippet}…")
-        evidence_parts.append(f"Topic: {topic}\n" + "\n".join(snippets or ["  (no results)"]))
-
-    evidence_summary = "\n\n".join(evidence_parts)
-
-    messages = [
-        {"role": "system", "content": GROUNDABILITY_SYSTEM},
-        {
-            "role": "user",
-            "content": GROUNDABILITY_USER_TEMPLATE.format(
-                requirements_json=requirements.model_dump_json(indent=2),
-                evidence_summary=evidence_summary,
-            ),
-        },
+    retriever: Any,
+    llm: LLMClient,
+) -> Requirements:
+    """Assess evidence coverage for each required topic and update requirements in-place."""
+    topic_coverages: list[TopicCoverage] = []
+    raw_topics = [
+        t.topic if isinstance(t, TopicCoverage) else str(t)
+        for t in (requirements.required_topics or [])
     ]
+    if not raw_topics and requirements.allowed_tasks:
+        raw_topics = list(requirements.allowed_tasks[:6])
 
-    raw = router.complete("groundability", messages)
+    for topic_str in raw_topics:
+        hits = retriever.retrieve(topic_str)
+        if hits:
+            parts = [
+                f"[{h['document_id']} / {h['locator_type']}:{h['locator_value']}]\n{h['text'][:400]}"
+                for h in hits[:4]
+            ]
+            evidence_text = "\n\n---\n\n".join(parts)
+        else:
+            evidence_text = "(no relevant evidence found)"
 
-    text = raw.strip()
-    if "```" in text:
-        lines = text.split("\n")
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.startswith("```"):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        text = "\n".join(json_lines)
+        prompt = GROUNDABILITY_PROMPT.format(topic=topic_str, evidence=evidence_text)
+        try:
+            gr, _ = llm.generate_structured(prompt, GroundabilityResult, role="groundability")
+            status = CoverageStatus(gr.status)
+        except (SchemaValidationError, ValueError):
+            gr = GroundabilityResult(status="missing", notes="Groundability LLM parse error")
+            status = CoverageStatus.missing
 
-    data = json.loads(text)
+        validated_spans = []
+        hit_texts = {h["record_id"]: h["text"] for h in hits}
+        for span_dict in gr.evidence_spans:
+            span_text = span_dict.get("span", "")
+            found = any(span_text[:50] in h_text for h_text in hit_texts.values())
+            if found or not span_text:
+                validated_spans.append(span_dict)
 
-    # Build coverage list
-    coverage_items = []
-    for item in data.get("coverage", []):
-        coverage_items.append(
+        topic_coverages.append(
             TopicCoverage(
-                topic=item["topic"],
-                status=CoverageStatus(item["status"]),
-                evidence_count=item.get("evidence_count", 0),
-                notes=item.get("notes", ""),
+                topic=topic_str,
+                status=status,
+                evidence_spans=validated_spans,
+                tool_dependency=gr.tool_dependency,
+                notes=gr.notes,
             )
         )
 
-    return GroundabilityReport(
-        overall_status=data.get("overall_status", "partial"),
-        coverage=coverage_items,
-        missing_topics=data.get("missing_topics", []),
-        recommendation=data.get("recommendation", ""),
-    )
+    requirements.required_topics = topic_coverages
+    requirements.missing_prerequisites = [
+        tc.topic
+        for tc in topic_coverages
+        if tc.status in (CoverageStatus.missing, CoverageStatus.conflicting)
+    ]
+    return requirements

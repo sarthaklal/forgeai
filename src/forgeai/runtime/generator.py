@@ -17,7 +17,7 @@ from forgeai.contracts import (
     RetrievalConfig,
     ToolConfig,
 )
-from forgeai.llm import OllamaAdapter, SchemaValidationError
+from forgeai.llm import LLMClient, SchemaValidationError
 
 
 GENERATOR_PROMPT = """\
@@ -68,9 +68,11 @@ class GeneratedConfig(BaseModel):
 def generate_agent_definition(
     requirements: Requirements,
     manifest: dict[str, Any],
-    llm: OllamaAdapter,
+    llm: LLMClient,
     *,
     runtime_model: str = "qwen2.5:7b",
+    provider: str = "ollama",
+    reasoning_effort: Optional[str] = "low",
     agent_id: Optional[str] = None,
     source_manifest_path: str = "bundle/manifest.json",
 ) -> AgentDefinition:
@@ -128,6 +130,8 @@ def generate_agent_definition(
     defn = AgentDefinition(
         agent_id=aid,
         runtime_model=runtime_model,
+        provider=provider,
+        reasoning_effort=reasoning_effort,
         system_prompt=cfg.system_prompt,
         source_manifest=source_manifest_path,
         chunking={

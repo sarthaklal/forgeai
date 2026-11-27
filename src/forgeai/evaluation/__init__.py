@@ -19,7 +19,7 @@ from forgeai.contracts import (
     Requirements,
     ResponseStatus,
 )
-from forgeai.llm import OllamaAdapter, SchemaValidationError
+from forgeai.llm import LLMClient, SchemaValidationError
 
 
 EVAL_GEN_PROMPT = """\
@@ -105,8 +105,16 @@ def _status(raw: str) -> ResponseStatus:
         return ResponseStatus.answered
 
 
-def _eval_type_distribution() -> list[tuple[EvalType, int]]:
-    """Target: 10 answerable, 4 refusal, 2 insufficient_evidence, 4 ambiguous, 4 cross-document = 24."""
+def _eval_type_distribution(target_total: int = 24) -> list[tuple[EvalType, int]]:
+    """Target distribution: 24 (18 dev + 6 holdout) or 20 (14 dev + 6 holdout in demo mode)."""
+    if target_total <= 20:
+        return [
+            (EvalType.answerable, 8),
+            (EvalType.refusal, 4),
+            (EvalType.insufficient_evidence, 2),
+            (EvalType.ambiguous, 3),
+            (EvalType.cross_document, 3),
+        ]
     return [
         (EvalType.answerable, 10),
         (EvalType.refusal, 4),
@@ -119,8 +127,9 @@ def _eval_type_distribution() -> list[tuple[EvalType, int]]:
 def generate_eval_cases(
     requirements: Requirements,
     records: list[dict[str, Any]],  # list of evidence record dicts
-    llm: OllamaAdapter,
+    llm: LLMClient,
     *,
+    verify_llm: Optional[LLMClient] = None,
     target_total: int = 24,
     max_regeneration_attempts: int = 2,
     overlap_ceiling: float = 0.4,
@@ -145,7 +154,7 @@ def generate_eval_cases(
         "overlap_stats": {},
     }
 
-    distribution = _eval_type_distribution()
+    distribution = _eval_type_distribution(target_total)
     case_idx = 0
 
     for eval_type, target_count in distribution:
@@ -217,7 +226,8 @@ def generate_eval_cases(
                 evidence_text=passage_text,
             )
             try:
-                vr, _ = llm.generate_structured(verify_prompt, VerifyResult)
+                verifier = verify_llm or llm
+                vr, _ = verifier.generate_structured(verify_prompt, VerifyResult, role="eval_verify")
                 if not vr.valid:
                     rejected_count += 1
                     continue
