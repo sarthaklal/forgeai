@@ -166,27 +166,29 @@ def parse_markdown(path: Path, root: Path) -> tuple[list[EvidenceRecord], list[s
     except Exception as e:
         return [], [f"Could not read {path.name}: {e}"]
 
-    # Split on headings
-    sections = re.split(r"(\n#{1,6} [^\n]+)", raw)
     current_heading = "(preamble)"
-    line_no = 1
-    for part in sections:
-        part_stripped = part.strip()
-        if not part_stripped:
-            line_no += part.count("\n")
-            continue
-        if re.match(r"^#{1,6} ", part_stripped):
-            current_heading = part_stripped.lstrip("#").strip()
-            line_no += part.count("\n")
-            continue
+    buffer: list[str] = []
+
+    def _flush() -> None:
+        text = "\n".join(buffer).strip()
+        if not text:
+            return
         locator = SourceLocator(
             document_id=doc_id,
             file_path=str(path),
             locator_type="heading",
             value=current_heading[:80],
         )
-        records.extend(_split_chunks(part_stripped, doc_id, str(path), locator))
-        line_no += part.count("\n")
+        records.extend(_split_chunks(text, doc_id, str(path), locator))
+
+    for line in raw.splitlines():
+        if re.match(r"^#{1,6}\s+", line):
+            _flush()
+            buffer.clear()
+            current_heading = line.lstrip("#").strip()
+        else:
+            buffer.append(line)
+    _flush()
     return records, []
 
 
