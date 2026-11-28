@@ -7,8 +7,11 @@ from pathlib import Path
 from typing import Optional
 
 import typer
+from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
+
+load_dotenv()
 
 from forgeai.contracts import EvalCase, StopReason
 from forgeai.evaluation.judge import judge_case
