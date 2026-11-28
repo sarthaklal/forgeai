@@ -225,7 +225,7 @@ def generate_report(
             "|------|--------------|-------------|-------|",
         ]
         for t, st in sorted(overlap_stats.items()):
-            lines.append(f"| `{t}` | {st['mean']:.3f} | {st['max']:.3f} | {st['count']} |")
+            lines.append(f"| `{t}` | {st.get('mean', 0):.3f} | {st.get('max', 0):.3f} | {st.get('count', '-')} |")
         lines.append("")
 
     if manifest.token_usage:
