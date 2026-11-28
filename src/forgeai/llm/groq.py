@@ -73,13 +73,13 @@ class GroqClient(LLMClient):
 
         t0 = time.perf_counter()
         resp = None
-        for attempt in range(4):
+        for attempt in range(8):
             try:
                 resp = self._client.post(f"{self.base_url}/chat/completions", json=payload)
             except httpx.ConnectError as e:
                 raise ModelNotAvailableError(f"Cannot connect to Groq: {e}") from e
-            if resp.status_code == 429 and attempt < 3:
-                retry_after = min(float(resp.headers.get("retry-after", 10)), 30.0)
+            if resp.status_code == 429 and attempt < 7:
+                retry_after = min(float(resp.headers.get("retry-after", 15)) + 1.0, 60.0)
                 time.sleep(retry_after)
                 continue
             break
