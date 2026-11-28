@@ -46,8 +46,8 @@ ANSWER_SCHEMA = {
 
 class RawAnswer(BaseModel):
     status: str = "answered"
-    answer: Optional[str] = ""
-    clarification_request: Optional[str] = ""
+    answer: Any = ""
+    clarification_request: Any = ""
     citations: list[Any] = []
 
 
@@ -144,18 +144,28 @@ class AgentRuntime:
 
         # 6. Build response
         if raw_answer:
+            ans_str = (
+                " ".join(str(x) for x in raw_answer.answer)
+                if isinstance(raw_answer.answer, list)
+                else str(raw_answer.answer or "")
+            )
+            clar_str = (
+                " ".join(str(x) for x in raw_answer.clarification_request)
+                if isinstance(raw_answer.clarification_request, list)
+                else str(raw_answer.clarification_request or "")
+            )
             raw_status = raw_answer.status.lower().strip()
             if raw_status in ("success", "ok"):
                 raw_status = "answered"
             try:
                 status = ResponseStatus(raw_status)
             except ValueError:
-                status = ResponseStatus.answered if (raw_answer.answer or "").strip() else ResponseStatus.insufficient_evidence
+                status = ResponseStatus.answered if ans_str.strip() else ResponseStatus.insufficient_evidence
 
             response = AgentResponse(
                 status=status,
-                answer=raw_answer.answer or "",
-                clarification_request=raw_answer.clarification_request or "",
+                answer=ans_str,
+                clarification_request=clar_str,
                 citations=citations,
                 schema_repair_count=schema_repair_count,
                 operational_error=operational_error,
