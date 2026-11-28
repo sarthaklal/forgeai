@@ -67,22 +67,22 @@ class GroqClient(LLMClient):
             "temperature": temperature,
         }
         if json_schema is not None:
-            payload["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "response",
-                    "schema": json_schema,
-                    "strict": True,
-                },
-            }
+            payload["response_format"] = {"type": "json_object"}
         if reasoning_effort and reasoning_effort != "none":
             payload["reasoning_effort"] = reasoning_effort
 
         t0 = time.perf_counter()
-        try:
-            resp = self._client.post(f"{self.base_url}/chat/completions", json=payload)
-        except httpx.ConnectError as e:
-            raise ModelNotAvailableError(f"Cannot connect to Groq: {e}") from e
+        resp = None
+        for attempt in range(4):
+            try:
+                resp = self._client.post(f"{self.base_url}/chat/completions", json=payload)
+            except httpx.ConnectError as e:
+                raise ModelNotAvailableError(f"Cannot connect to Groq: {e}") from e
+            if resp.status_code == 429 and attempt < 3:
+                retry_after = min(float(resp.headers.get("retry-after", 10)), 30.0)
+                time.sleep(retry_after)
+                continue
+            break
 
         elapsed = time.perf_counter() - t0
 
