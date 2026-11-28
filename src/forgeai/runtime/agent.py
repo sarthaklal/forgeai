@@ -45,10 +45,10 @@ ANSWER_SCHEMA = {
 
 
 class RawAnswer(BaseModel):
-    status: str
-    answer: str = ""
-    clarification_request: str = ""
-    citations: list[dict[str, Any]] = []
+    status: str = "answered"
+    answer: Optional[str] = ""
+    clarification_request: Optional[str] = ""
+    citations: list[Any] = []
 
 
 class AgentRuntime:
@@ -123,27 +123,39 @@ class AgentRuntime:
         citations: list[Citation] = []
         if raw_answer:
             for c in raw_answer.citations:
-                did = c.get("document_id", "")
-                if did in valid_doc_ids or not did:
-                    citations.append(
-                        Citation(
-                            document_id=did,
-                            locator=c.get("locator", ""),
-                            excerpt=c.get("excerpt", "")[:300],
-                        )
-                    )
+                if isinstance(c, dict):
+                    did = str(c.get("document_id", ""))
+                    loc = str(c.get("locator", ""))
+                    exc = str(c.get("excerpt", ""))[:300]
+                elif isinstance(c, (list, tuple)) and len(c) >= 1:
+                    did = str(c[0])
+                    loc = str(c[1]) if len(c) > 1 else ""
+                    exc = ""
+                else:
+                    did = str(c)
+                    loc = ""
+                    exc = ""
+                if did in valid_doc_ids or not did or did.isdigit():
+                    if did.isdigit() and passages:
+                        idx = int(did) - 1
+                        if 0 <= idx < len(passages):
+                            did = passages[idx]["document_id"]
+                    citations.append(Citation(document_id=did, locator=loc, excerpt=exc))
 
         # 6. Build response
         if raw_answer:
+            raw_status = raw_answer.status.lower().strip()
+            if raw_status in ("success", "ok"):
+                raw_status = "answered"
             try:
-                status = ResponseStatus(raw_answer.status)
+                status = ResponseStatus(raw_status)
             except ValueError:
-                status = ResponseStatus.insufficient_evidence
+                status = ResponseStatus.answered if (raw_answer.answer or "").strip() else ResponseStatus.insufficient_evidence
 
             response = AgentResponse(
                 status=status,
-                answer=raw_answer.answer,
-                clarification_request=raw_answer.clarification_request,
+                answer=raw_answer.answer or "",
+                clarification_request=raw_answer.clarification_request or "",
                 citations=citations,
                 schema_repair_count=schema_repair_count,
                 operational_error=operational_error,
