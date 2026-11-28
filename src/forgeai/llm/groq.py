@@ -68,6 +68,10 @@ class GroqClient(LLMClient):
         }
         if json_schema is not None:
             payload["response_format"] = {"type": "json_object"}
+            if not any("json" in m.get("content", "").lower() for m in messages):
+                payload["messages"] = list(messages) + [
+                    {"role": "system", "content": "Respond with valid JSON only."}
+                ]
         if reasoning_effort and reasoning_effort != "none":
             payload["reasoning_effort"] = reasoning_effort
 
