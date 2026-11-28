@@ -12,6 +12,8 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from forgeai.llm.base import LLMClient
+from forgeai.llm.groq import GroqClient
+from forgeai.llm.router import ModelRouter
 from forgeai.runtime.agent import AgentRuntime
 
 load_dotenv()
@@ -53,11 +55,19 @@ def _discover_bundles() -> list[tuple[str, Path, Optional[Path]]]:
 
 def load_agents(llm_override: Optional[LLMClient] = None) -> dict[str, dict[str, Any]]:
     _AGENTS.clear()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    groq_llm: Optional[LLMClient] = None
+    groq_model = ""
+    if groq_key and llm_override is None:
+        router = ModelRouter(profile="groq")
+        groq_model = router.get_model("runtime")
+        groq_llm = GroqClient(model=groq_model, api_key=groq_key)
+
     for slug, bundle_dir, scorecard_path in _discover_bundles():
         try:
-            runtime = AgentRuntime.from_bundle(bundle_dir, llm=llm_override)
+            effective_llm = llm_override or groq_llm
+            runtime = AgentRuntime.from_bundle(bundle_dir, llm=effective_llm)
         except Exception as exc:
-            # Skip agents whose provider key is missing until configured
             _AGENTS[slug] = {
                 "slug": slug,
                 "agent_id": slug,
@@ -71,8 +81,8 @@ def load_agents(llm_override: Optional[LLMClient] = None) -> dict[str, dict[str,
         _AGENTS[slug] = {
             "slug": slug,
             "agent_id": runtime.agent_def.agent_id,
-            "runtime_model": runtime.agent_def.runtime_model,
-            "provider": runtime.agent_def.provider,
+            "runtime_model": groq_model or runtime.agent_def.runtime_model,
+            "provider": "groq" if (groq_llm and llm_override is None) else runtime.agent_def.provider,
             "runtime": runtime,
             "scorecard": sc_data,
         }
