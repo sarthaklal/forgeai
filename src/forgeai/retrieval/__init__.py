@@ -7,7 +7,10 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Optional
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None  # type: ignore[assignment]
 
 from forgeai.contracts import EvidenceRecord
 
