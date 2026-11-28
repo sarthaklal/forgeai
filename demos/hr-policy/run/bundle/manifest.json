@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "corpus-08334ff34f609a6b",
+  "source_digest": "08334ff34f609a6b",
+  "files": [
+    {
+      "path": "expense_policy.md",
+      "doc_id": "expense_policy.md",
+      "hash": "94e4a31249808706",
+      "record_count": 3,
+      "parser_warnings": []
+    },
+    {
+      "path": "leave_policy.md",
+      "doc_id": "leave_policy.md",
+      "hash": "37400d1b548ff8f3",
+      "record_count": 3,
+      "parser_warnings": []
+    },
+    {
+      "path": "remote_work_policy.md",
+      "doc_id": "remote_work_policy.md",
+      "hash": "18034191694bb8f8",
+      "record_count": 2,
+      "parser_warnings": []
+    }
+  ],
+  "excluded_files": [],
+  "record_count": 8,
+  "tokenizer": "cl100k_base",
+  "chunk_size_tokens": 180,
+  "chunk_overlap_tokens": 30
+}

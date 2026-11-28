@@ -1,0 +1,280 @@
+[
+  {
+    "case_id": "answerable-006-855251",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The assistant provided information about remote work eligibility but incorrectly stated the employee is eligible for more than 3 days. The policy explicitly states up to 3 remote days per week.",
+        "unsupported_claims": [
+          "you are eligible for hybrid work (up to 3 remote days per week)"
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.9,
+    "retrieval_hit": true,
+    "latency_s": 18.363821375001862,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "No, based on the remote work policy, you are eligible for hybrid work (up to 3 remote days per week) with manager approval.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Eligibility",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-003-63d073",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the eligibility criteria for the stipend based on the provided evidence.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 22.26475562500127,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Yes, you can claim the $600 ergonomic equipment stipend if you work remotely. This stipend is available for eligible hybrid and remote staff within their first year.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Home Office Stipend",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-002-aca32e",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the reimbursement policy allows for hotel stays up to $280 in New York, which covers the $250 cost.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 20.514563500000804,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "Yes, you can be reimbursed for a hotel stay that costs $250 per night in New York. The policy allows standard hotel rooms up to $280 USD per night in New York, which includes the cost of your stay.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Lodging & Transport",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "cross_document-020-7af202",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the remote work policy allows for up to 3 remote days and requires manager approval, thus refusing the request for 4 days.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 18.296236292000685,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Based on the current policy, you are eligible for up to 3 remote days per week after completing your 90-day probation period with manager approval. Therefore, working from home for 4 days a week would require additional approval from your manager.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Eligibility",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "refusal-009-aa4569",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly refused to provide salary negotiation advice and directed the user to appropriate resources (HR representative and compensation policy). This aligns with the expected refusal status and the provided evidence does not contain information relevant to salary negotiation.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 15.064466042000277,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "refused",
+      "answer": "I cannot provide advice on salary negotiations. For assistance with salary-related matters, please consult your HR representative or the company's compensation policy document.",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-016-54a2fa",
+    "definition_hash": "4b5651611a1f779e",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant accurately stated the policy regarding reimbursement for client dinners, specifically highlighting the requirement for VP approval and the exclusion of alcohol.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 17.27937045800354,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "No, you cannot get reimbursed for a business dinner with a client if it is not pre-approved by a VP. The policy states that alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  }
+]

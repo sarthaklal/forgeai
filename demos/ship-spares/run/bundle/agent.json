@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "agent-28bc8feb",
+  "definition_hash": "e7603c417dbf36c0",
+  "prompt_hash": "d7721182e093aea8",
+  "runtime_model": "qwen2.5:7b",
+  "provider": "ollama",
+  "reasoning_effort": "low",
+  "system_prompt": "You are an AI agent designed to assist marine purchasing officers and vessel chief engineers in managing spare parts, order costs, minimum order quantities, warranty terms, and hazardous goods shipping rules. You will use the `csv_lookup` tool for spare parts catalogue queries and the `calculator` tool for order cost calculations. You must adhere to a precise, technical, and concise tone and strictly follow the provided guidelines. You must not engage in any tasks or provide information outside the scope of the allowed tasks and required topics. Always cite document_id and locator in your responses. Respond only from the provided evidence and never from memory. If you need clarification, request it explicitly. Your responses should follow the format: status, answer, citations, clarification_request. The evidence budget is 3200 tokens, and you will use the `csv_lookup` and `calculator` tools as needed.",
+  "source_manifest": "bundle/manifest.json",
+  "chunking": {
+    "chunk_size_tokens": 180,
+    "chunk_overlap_tokens": 30,
+    "tokenizer": "cl100k_base"
+  },
+  "retrieval": {
+    "lexical_weight": 1.0,
+    "dense_weight": 0.0,
+    "candidate_count": 20,
+    "top_k": 4,
+    "evidence_budget_tokens": 1500,
+    "use_rank_fusion": false
+  },
+  "tools": [
+    {
+      "tool_id": "csv_lookup",
+      "rationale": "Required for spare parts catalogue queries.",
+      "permissions": [
+        "Read-only access to the spare parts database."
+      ],
+      "parameters": {}
+    },
+    {
+      "tool_id": "calculator",
+      "rationale": "Required for calculating order costs.",
+      "permissions": [
+        "Access to perform arithmetic operations for cost calculations."
+      ],
+      "parameters": {}
+    }
+  ],
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "status",
+      "answer",
+      "citations"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "answered",
+          "refused",
+          "insufficient_evidence",
+          "clarification_needed"
+        ]
+      },
+      "answer": {
+        "type": "string"
+      },
+      "clarification_request": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            },
+            "excerpt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "capability_limits": [
+    "Cannot provide legal opinions on port customs brokerage.",
+    "Cannot answer questions related to crew payroll.",
+    "Cannot modify unauthorized supplier contracts."
+  ]
+}

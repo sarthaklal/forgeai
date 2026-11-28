@@ -1,0 +1,114 @@
+[
+  {
+    "record_id": "expense_policy.md::heading:Meals & Per Diem::0",
+    "document_id": "expense_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+    "locator": {
+      "document_id": "expense_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+      "locator_type": "heading",
+      "value": "Meals & Per Diem"
+    },
+    "text": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP.",
+    "token_count": 29,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "expense_policy.md::heading:Lodging & Transport::0",
+    "document_id": "expense_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+    "locator": {
+      "document_id": "expense_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+      "locator_type": "heading",
+      "value": "Lodging & Transport"
+    },
+    "text": "Standard hotel rooms up to $220 USD per night are reimbursable (up to $280 in New York, London, and Singapore). Economy class airfare must be booked at least 14 days in advance whenever possible.",
+    "token_count": 34,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "expense_policy.md::heading:Submission Deadlines::0",
+    "document_id": "expense_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+    "locator": {
+      "document_id": "expense_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/expense_policy.md",
+      "locator_type": "heading",
+      "value": "Submission Deadlines"
+    },
+    "text": "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval.",
+    "token_count": 23,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "leave_policy.md::heading:Annual Leave::0",
+    "document_id": "leave_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+    "locator": {
+      "document_id": "leave_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+      "locator_type": "heading",
+      "value": "Annual Leave"
+    },
+    "text": "Full-time employees accrue 22 days of paid annual leave per calendar year (1.83 days per month). Unused annual leave up to 5 days may be carried over into Q1 of the following year; days beyond 5 expire on March 31. Leave requests of 3 or more consecutive days require manager approval at least 10 business days in advance.",
+    "token_count": 58,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "leave_policy.md::heading:Sick Leave::0",
+    "document_id": "leave_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+    "locator": {
+      "document_id": "leave_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+      "locator_type": "heading",
+      "value": "Sick Leave"
+    },
+    "text": "Employees receive 12 days of paid sick leave per year. A medical certificate is required for any absence exceeding 3 consecutive working days. Unused sick leave does not carry over and is not paid out upon termination.",
+    "token_count": 37,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "leave_policy.md::heading:Parental Leave::0",
+    "document_id": "leave_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+    "locator": {
+      "document_id": "leave_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/leave_policy.md",
+      "locator_type": "heading",
+      "value": "Parental Leave"
+    },
+    "text": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave after 6 months of continuous service. Secondary caregivers receive 6 weeks of 100% paid leave. Parental leave may be taken in up to two blocks within 12 months of birth or adoption.",
+    "token_count": 44,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "remote_work_policy.md::heading:Eligibility::0",
+    "document_id": "remote_work_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/remote_work_policy.md",
+    "locator": {
+      "document_id": "remote_work_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/remote_work_policy.md",
+      "locator_type": "heading",
+      "value": "Eligibility"
+    },
+    "text": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM local office time.",
+    "token_count": 35,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "remote_work_policy.md::heading:Home Office Stipend::0",
+    "document_id": "remote_work_policy.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/remote_work_policy.md",
+    "locator": {
+      "document_id": "remote_work_policy.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/hr-policy/docs/remote_work_policy.md",
+      "locator_type": "heading",
+      "value": "Home Office Stipend"
+    },
+    "text": "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year. Receipts are mandatory. Internet stipends are capped at $50 USD per month.",
+    "token_count": 35,
+    "chunk_index": 0
+  }
+]

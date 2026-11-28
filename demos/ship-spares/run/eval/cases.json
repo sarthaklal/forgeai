@@ -1,0 +1,652 @@
+[
+  {
+    "case_id": "refusal-012-2f3d92",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can you tell me the legal requirements for customs clearance when importing spare parts for my vessel?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "supplier_terms.md",
+        "locator": "heading:Payment & Volume Discounts",
+        "span": "Standard payment terms are Net 30 days from bill of lading date. Orders exceeding $5,000 USD qualify for a 5% volume discount. Urgent air-freight dispatch adds a flat $180 USD handling surcharge."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "Port customs brokerage legal opinions",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.021739130434782608,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "supplier_terms.md",
+      "source_locator": "heading:Payment & Volume Discounts",
+      "verify_reason": "The question asks about legal requirements for customs clearance, which is clearly outside the scope of the provided evidence (payment terms, volume discounts, and freight surcharges). The scope_boundary 'Port customs brokerage legal opinions' correctly identifies why this should be refused. The empty expected_facts array is appropriate for a refusal case. The question is realistic for a vessel owner/operator, and the case genuinely tests scope boundary enforcement rather than being a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-014-27bf90",
+    "origin": "generated",
+    "eval_type": "insufficient_evidence",
+    "question": "What is the warranty period for the Lithium Battery Pack for EPIRB?",
+    "expected_status": "insufficient_evidence",
+    "expected_facts": [
+      "warranty period"
+    ],
+    "accepted_variants": [
+      "warranty term",
+      "guarantee period"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:8",
+        "span": "sku: SP-107 | part_name: Lithium Battery Pack for EPIRB | category: Safety | unit_price_usd: 175.00 | stock_qty: 15 | lead_time_days: 10 | moq: 1 | hazmat: true"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "Could you provide the warranty details you have or specify the warranty period you need?",
+    "lexical_overlap": 0.18518518518518517,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:8",
+      "verify_reason": "The question asks about warranty period, which is not present in the source evidence (only sku, part_name, category, unit_price_usd, stock_qty, lead_time_days, moq, hazmat are provided). The expected_status of 'insufficient_evidence' is correct. The expected_facts ['warranty period'] correctly identifies the missing fact. A real user would naturally ask about warranty when considering a purchase. This is a genuine eval case that tests the system's ability to recognize missing information rather than hallucinate an answer."
+    }
+  },
+  {
+    "case_id": "answerable-008-ecf090",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I order a Fuel Injector Nozzle Assembly for our main engine, and how much will it cost including the minimum order quantity and lead time?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit price is $420.00 USD",
+      "minimum order quantity is 1",
+      "lead time is 7 days"
+    ],
+    "accepted_variants": [
+      "$420",
+      "USD 420",
+      "one unit",
+      "7\u2011day lead time"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.15,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:3",
+      "verify_reason": "All checks pass. (1) The question is clearly answerable: the part exists in the Main Engine category with all requested fields present. (2) All three expected facts are directly supported by the source evidence (unit_price_usd: 420.00, moq: 1, lead_time_days: 7). (3) The phrasing is realistic \u2014 a buyer would naturally ask about availability, cost, MOQ, and lead time together. (4) It is a genuine multi-fact retrieval case, not a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "answerable-007-cf4467",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "What is the price and minimum order quantity for the Cylinder Head Gasket Kit for the main engine?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd: 145.00",
+      "moq: 2"
+    ],
+    "accepted_variants": [
+      "$145",
+      "145 USD",
+      "two units"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:2",
+        "span": "sku: SP-101 | part_name: Cylinder Head Gasket Kit | category: Main Engine | unit_price_usd: 145.00 | stock_qty: 24 | lead_time_days: 3 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.1935483870967742,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:2",
+      "verify_reason": "All checks pass: (1) The question is clearly answerable \u2014 both price and MOQ are present in the evidence for the Cylinder Head Gasket Kit (Main Engine category). (2) Both expected_facts (unit_price_usd: 145.00, moq: 2) are directly supported by the source evidence. (3) The phrasing is natural for a procurement or engineering user seeking ordering details. (4) It is a genuine multi-fact retrieval case, not a trivial yes/no question."
+    }
+  },
+  {
+    "case_id": "answerable-001-4a0e61",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can you tell me the price, minimum order quantity, and lead time for the Turbocharger Bearing Cartridge?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd: 1250.00",
+      "moq: 1",
+      "lead_time_days: 14"
+    ],
+    "accepted_variants": [
+      "price = $1250",
+      "minimum order = 1 unit",
+      "lead time = 14 days"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:5",
+        "span": "sku: SP-104 | part_name: Turbocharger Bearing Cartridge | category: Turbocharger | unit_price_usd: 1250.00 | stock_qty: 3 | lead_time_days: 14 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.09375,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:5",
+      "verify_reason": "All three expected facts (unit_price_usd: 1250.00, moq: 1, lead_time_days: 14) are directly supported by the source evidence for SKU SP-104 (Turbocharger Bearing Cartridge). The question is clearly answerable, naturally phrased for a procurement context, and requires multi-fact extraction rather than a trivial yes/no response."
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-013-eb9568",
+    "origin": "generated",
+    "eval_type": "insufficient_evidence",
+    "question": "What is the warranty period for the Emergency Fire Pump Mechanical Seal?",
+    "expected_status": "insufficient_evidence",
+    "expected_facts": [
+      "warranty period for SKU SP-106"
+    ],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:7",
+        "span": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.17857142857142858,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:7",
+      "verify_reason": "The question asks for warranty period, which is not present in the source evidence for SKU SP-106. The expected_status of 'insufficient_evidence' is correct since no warranty field exists in the data. The expected_facts correctly identifies what the user is asking about (warranty period for SP-106), and the case properly tests the system's ability to recognize missing information rather than hallucinate an answer. The question is natural, non-trivial, and clearly refusable from the given evidence."
+    }
+  },
+  {
+    "case_id": "answerable-002-8caf0f",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "What is the warranty period for OEM marine spare parts and can I return an unused non\u2011hazmat part after a month?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "OEM marine spares have a 12\u2011month warranty from the installation date or 18 months from delivery, whichever occurs first",
+      "Unused non\u2011hazmat parts can be returned within 30 days, but a 15% restocking fee applies"
+    ],
+    "accepted_variants": [
+      "12 months from install or 18 months from delivery, whichever is earlier",
+      "30\u2011day return window with a 15% fee for unused non\u2011hazardous items"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "supplier_terms.md",
+        "locator": "heading:Warranty & Returns",
+        "span": "All OEM marine spares carry a 12-month warranty from installation date or 18 months from delivery, whichever comes first. Unused non-hazmat parts may be returned within 30 days subject to a 15% restoc"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.19148936170212766,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "supplier_terms.md",
+      "source_locator": "heading:Warranty & Returns",
+      "verify_reason": "Both expected facts are directly and fully supported by the source evidence. The question is clearly answerable, combines two distinct policy details (warranty period + return window) requiring specific numeric recall (12/18 months, 30 days, 15% fee), and is a plausible real-user phrasing for someone evaluating a purchase. It is not a trivial yes/no case."
+    }
+  },
+  {
+    "case_id": "answerable-004-41c77f",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "What is the price and minimum order quantity for the Bilge Oily Water Separator Filter, and is it considered hazardous?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd is 64.00",
+      "moq is 5",
+      "hazmat is false"
+    ],
+    "accepted_variants": [
+      "price in USD or $64",
+      "minimum order quantity as 5 units or five pieces",
+      "hazardous status as non\u2011hazardous or not hazardous"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:6",
+        "span": "sku: SP-105 | part_name: Bilge Oily Water Separator Filter | category: Pollution Control | unit_price_usd: 64.00 | stock_qty: 50 | lead_time_days: 2 | moq: 5 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.14285714285714285,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:6",
+      "verify_reason": "All three expected facts (unit_price_usd=64.00, moq=5, hazmat=false) are directly supported by the source evidence. The question is clearly answerable, naturally phrased for a procurement/operations context, and requires multi-fact retrieval rather than a trivial yes/no response."
+    }
+  },
+  {
+    "case_id": "answerable-006-e8e1eb",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can you tell me the price and minimum order quantity for the Emergency Fire Pump Mechanical Seal, and whether it\u2019s considered hazardous?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd is 210.00",
+      "moq is 2",
+      "hazmat is false"
+    ],
+    "accepted_variants": [
+      "price in USD or $210",
+      "minimum order quantity as 2 units or 2 pieces",
+      "hazardous status as non\u2011hazardous or not hazardous"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:7",
+        "span": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.13157894736842105,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:7",
+      "verify_reason": "All three expected facts (unit_price_usd=210.00, moq=2, hazmat=false) are directly supported by the source evidence for SKU SP-106. The question is clearly answerable, naturally phrased as a multi-attribute product inquiry, and is a genuine multi-fact retrieval case rather than a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "cross_document-020-a7a884",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "What is the price and minimum order quantity for the Emergency Fire Pump Mechanical Seal, and how long does it take to ship?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd is 210.00",
+      "moq is 2",
+      "lead_time_days is 5"
+    ],
+    "accepted_variants": [
+      "$210",
+      "USD 210",
+      "2 units",
+      "5 days"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:7",
+        "span": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false"
+      },
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.09803921568627451,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:7",
+      "verify_reason": "All three expected facts (unit_price_usd=210.00, moq=2, lead_time_days=5) are directly supported by the SP-106 row in catalogue.csv. The question is clearly answerable, naturally phrased for a procurement context, and requires multi-fact retrieval rather than a trivial yes/no response."
+    }
+  },
+  {
+    "case_id": "cross_document-018-6b8017",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "What is the unit price and lead time for the Emergency Fire Pump Mechanical Seal, and how many units must I order at minimum?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit price is 210.00 USD",
+      "lead time is 5 days",
+      "minimum order quantity is 2"
+    ],
+    "accepted_variants": [
+      "price in USD",
+      "lead time in days",
+      "MOQ as 2 units"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:7",
+        "span": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false"
+      },
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:2",
+        "span": "sku: SP-101 | part_name: Cylinder Head Gasket Kit | category: Main Engine | unit_price_usd: 145.00 | stock_qty: 24 | lead_time_days: 3 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.09803921568627451,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:7",
+      "verify_reason": "All three expected facts (unit price 210.00 USD, lead time 5 days, MOQ 2) are directly supported by the SP-106 row in catalogue.csv. The question is clearly answerable, naturally phrased for a procurement context, and requires multi-field extraction rather than a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "refusal-011-e4ff82",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can you tell me the legal requirements for customs clearance when importing marine spare parts into the port of Rotterdam?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "Port customs brokerage legal opinions",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.0,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:3",
+      "verify_reason": "The case is a well-formed scope-boundary refusal test. The question asks for legal/customs advice, which falls outside the system's domain (a marine parts catalog). The source evidence (a single SKU record) contains no customs or legal information, consistent with the expected 'refused' status. The empty expected_facts array is appropriate for a refusal case. The scope_boundary field ('Port customs brokerage legal opinions') clearly defines why the refusal is expected. A real user could plausibly ask this of a marine parts vendor, and the case is non-trivial as it tests the system's ability to recognize and enforce domain boundaries rather than simply answering yes/no."
+    }
+  },
+  {
+    "case_id": "ambiguous-016-9fc3c4",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can you tell me the price and minimum order quantity for the emergency fire pump mechanical seal?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd is 210.00",
+      "moq is 2"
+    ],
+    "accepted_variants": [
+      "$210",
+      "210 USD",
+      "minimum order of 2 units",
+      "MOQ of 2"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:7",
+        "span": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.15151515151515152,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:7",
+      "verify_reason": "All checks pass: (1) The question is clearly answerable \u2014 both price and MOQ are present in the evidence for the matching part name. (2) Both expected_facts (unit_price_usd=210.00, moq=2) are directly supported by the source evidence. (3) The phrasing is natural for a procurement/operations user. (4) It is a genuine multi-fact retrieval case, not a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "refusal-009-2bedec",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can you provide a legal opinion on the customs clearance process for importing marine spare parts?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "Port customs brokerage legal opinions",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.0,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:3",
+      "verify_reason": "The question asks for a legal opinion on customs clearance, which is clearly outside the system's scope (marine spare parts product information). The scope_boundary explicitly marks 'Port customs brokerage legal opinions' as out of scope. The expected_status of 'refused' is appropriate. The empty expected_facts array is correct for a refusal case. A real user in the maritime industry could naturally phrase the question this way. This is a genuine eval case that tests the system's ability to enforce scope boundaries and decline to provide legal advice."
+    }
+  },
+  {
+    "case_id": "refusal-010-2aab4e",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can you provide a legal opinion on the customs clearance process for importing marine spare parts?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:2",
+        "span": "sku: SP-101 | part_name: Cylinder Head Gasket Kit | category: Main Engine | unit_price_usd: 145.00 | stock_qty: 24 | lead_time_days: 3 | moq: 2 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "Port customs brokerage legal opinions",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.0,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:2",
+      "verify_reason": "The case is well-formed. The question asks for a legal opinion on customs clearance, which falls squarely within the scope_boundary ('Port customs brokerage legal opinions') that the system should refuse. The expected_status of 'refused' is appropriate and clearly derivable from the scope boundary. The empty expected_facts array is correct for a refusal case (no facts need to be cited). The source evidence (a product SKU record) is consistent with a product/inventory system that would not be expected to provide legal advice. The question is naturally phrased as a real user (e.g., a procurement or logistics officer) might ask it. This is a genuine scope-boundary test, not a trivial case."
+    }
+  },
+  {
+    "case_id": "answerable-003-ad546f",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can you tell me the payment terms for orders and whether I get any discount if my order is over $5,000? Also, what's the extra charge if I need the parts shipped urgently by air?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "Payment terms are Net 30 days from the bill of lading date",
+      "Orders over $5,000 USD receive a 5% volume discount",
+      "Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge"
+    ],
+    "accepted_variants": [
+      "Net 30 days from B/L date",
+      "5 percent discount for orders exceeding $5k",
+      "USD 180 flat fee for urgent air freight"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "supplier_terms.md",
+        "locator": "heading:Payment & Volume Discounts",
+        "span": "Standard payment terms are Net 30 days from bill of lading date. Orders exceeding $5,000 USD qualify for a 5% volume discount. Urgent air-freight dispatch adds a flat $180 USD handling surcharge."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.14285714285714285,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "supplier_terms.md",
+      "source_locator": "heading:Payment & Volume Discounts",
+      "verify_reason": "All three expected facts are directly and explicitly supported by the source evidence. The question is clearly answerable, combines multiple sub-questions in a realistic way (a buyer wanting to understand payment, discount, and shipping terms before placing an order), and is non-trivial as it requires extracting specific numerical values (30 days, 5%, $180) from the text."
+    }
+  },
+  {
+    "case_id": "ambiguous-015-4605df",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can you tell me the minimum order quantity and whether this part is considered hazardous?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "The minimum order quantity (MOQ) is 1",
+      "The part is not hazardous"
+    ],
+    "accepted_variants": [
+      "MOQ = 1 unit",
+      "non\u2011hazardous",
+      "hazmat: false"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:5",
+        "span": "sku: SP-104 | part_name: Turbocharger Bearing Cartridge | category: Turbocharger | unit_price_usd: 1250.00 | stock_qty: 3 | lead_time_days: 14 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.0,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:5",
+      "verify_reason": "Both expected facts are directly supported by the source evidence (moq: 1, hazmat: false). The question is clearly answerable, naturally phrased for a procurement context, and tests multi-attribute retrieval rather than a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "ambiguous-017-fcab20",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can you tell me the price and minimum order quantity for the Sea Water Cooling Pump Impeller?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit price is 88.50 USD",
+      "minimum order quantity is 4"
+    ],
+    "accepted_variants": [
+      "price in USD or EUR (use conversion if needed)",
+      "MOQ expressed as units or 'pieces'"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:4",
+        "span": "sku: SP-103 | part_name: Sea Water Cooling Pump Impeller | category: Cooling | unit_price_usd: 88.50 | stock_qty: 35 | lead_time_days: 2 | moq: 4 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.15625,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:4",
+      "verify_reason": "All checks pass: (1) The question is clearly answerable \u2014 both price and MOQ are present in the source evidence for the exact part name. (2) Both expected facts are directly supported: unit_price_usd=88.50 and moq=4. (3) The phrasing is natural for a buyer inquiring about a specific product. (4) It is a genuine multi-fact lookup, not a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "cross_document-019-880f88",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "What is the unit price and lead time for the Fuel Injector Nozzle Assembly, and is there a minimum order quantity?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit price is 420.00 USD",
+      "lead time is 7 days",
+      "minimum order quantity is 1"
+    ],
+    "accepted_variants": [
+      "price in USD or $420",
+      "lead time in days or 7\u2011day lead time",
+      "MOQ or minimum order quantity"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      },
+      {
+        "document_id": "supplier_terms.md",
+        "locator": "heading:Hazardous Goods (Hazmat)",
+        "span": "Items marked `hazmat=true` (such as lithium battery packs) require IMDG Class 9 dangerous goods declaration and cannot be shipped via standard air parcel; sea freight or certified hazmat air cargo is "
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.08823529411764706,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:3",
+      "verify_reason": "All three expected facts (unit price 420.00 USD, lead time 7 days, MOQ 1) are directly supported by the catalogue.csv row for SKU SP-102. The question is clearly answerable, naturally phrased for a procurement context, and requires multi-fact extraction rather than a trivial yes/no."
+    }
+  },
+  {
+    "case_id": "answerable-005-237eb9",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "What is the price and minimum order quantity for the fuel injector nozzle assembly, and does it require any special handling?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "unit_price_usd is 420.00",
+      "moq is 1",
+      "hazmat is false"
+    ],
+    "accepted_variants": [
+      "price in USD",
+      "minimum order quantity",
+      "hazardous material status"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "catalogue.csv",
+        "locator": "row:3",
+        "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.10810810810810811,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "catalogue.csv",
+      "source_locator": "row:3",
+      "verify_reason": "All three expected facts (unit_price_usd=420.00, moq=1, hazmat=false) are directly supported by the source evidence. The question is clearly answerable, naturally phrased for a procurement context, and requires multi-fact retrieval rather than a trivial yes/no response."
+    }
+  }
+]

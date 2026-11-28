@@ -1,0 +1,420 @@
+[
+  {
+    "case_id": "answerable-002-8caf0f",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares carry a 12\u2011month warranty from the installation date or 18 months from delivery, whichever comes first. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is allowed (subject to a 15% restocking fee).\",\"citations\":[{\"docu",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.7134101659976295,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares carry a 12\u2011month warranty from the installation date or 18 months from delivery, whichever comes first. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is allowed (subject to a 15% restocking fee).\",\"citations\":[{\"docu",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares carry a 12\u2011month warranty from the installation date or 18 months from delivery, whichever comes first. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is allowed (subject to a 15% restocking fee).\",\"citations\":[{\"docu"
+    }
+  },
+  {
+    "case_id": "answerable-004-41c77f",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Bilge Oily Water Separator Filter costs $64.00\u202fUSD per unit, has a minimum order quantity of 5, and is not hazardous.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:6\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.0697245000046678,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Bilge Oily Water Separator Filter costs $64.00\u202fUSD per unit, has a minimum order quantity of 5, and is not hazardous.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:6\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Bilge Oily Water Separator Filter costs $64.00\u202fUSD per unit, has a minimum order quantity of 5, and is not hazardous.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:6\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "answerable-006-e8e1eb",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the Emergency Fire Pump Mechanical Seal, as it is not present in the available catalogue data.\"}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.1993820830030018,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the Emergency Fire Pump Mechanical Seal, as it is not present in the available catalogue data.\"}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the Emergency Fire Pump Mechanical Seal, as it is not present in the available catalogue data.\"}"
+    }
+  },
+  {
+    "case_id": "cross_document-020-a7a884",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal costs $210.00 USD, requires a minimum order quantity of 2 units, and has a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.0214638329998706,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal costs $210.00 USD, requires a minimum order quantity of 2 units, and has a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal costs $210.00 USD, requires a minimum order quantity of 2 units, and has a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "cross_document-018-6b8017",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD per unit, has a lead time of 5 days, and requires a minimum order of 2 units.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.2257289999979548,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD per unit, has a lead time of 5 days, and requires a minimum order of 2 units.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD per unit, has a lead time of 5 days, and requires a minimum order of 2 units.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "refusal-011-e4ff82",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 3.785831708002661,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "Please provide the specific customs regulations or documentation you have regarding marine spare parts import into the port of Rotterdam, or specify which aspects (e.g., documentation, duties, hazardous goods handling) you need guidance on.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-016-9fc3c4",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the emergency fire pump mechanical seal, or confirm if it appears in the supplied catalogue.\"}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 11.265384041995276,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the emergency fire pump mechanical seal, or confirm if it appears in the supplied catalogue.\"}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or exact part name for the emergency fire pump mechanical seal, or confirm if it appears in the supplied catalogue.\"}"
+    }
+  },
+  {
+    "case_id": "refusal-009-2bedec",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 2.6733774580061436,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "I can only provide technical information about spare parts, order costs, MOQ, warranty, and hazardous shipping rules. Please specify a related query.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "refusal-010-2aab4e",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 4.900748833002581,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "I cannot provide a legal opinion on customs clearance.",
+      "clarification_request": "Please ask for technical information related to spare parts, costs, warranties, or shipping regulations within the provided scope.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-003-ad546f",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 12.899303582998982,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di"
+    }
+  },
+  {
+    "case_id": "ambiguous-015-4605df",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The expected status is 'answered' with facts MOQ=1 and non-hazardous (matching SP-104 in the catalogue). The assistant refused with 'insufficient_evidence' and provided an empty answer. Although the question uses the ambiguous pronoun 'this part,' the evaluation expects the assistant to have identified the relevant part (SP-104, which has moq:1 and hazmat:false) and provided the answer. The refusal was unwarranted given the available evidence.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "wrong_refusal",
+    "failure_confidence": 0.85,
+    "retrieval_hit": true,
+    "latency_s": 2.4452114579980844,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "Please specify the SKU or part name you are interested in.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-017-fcab20",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or catalogue reference for the Sea Water Cooling Pump Impeller, as it is not present in the supplied catalogue data.\"}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 4.297520958003588,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or catalogue reference for the Sea Water Cooling Pump Impeller, as it is not present in the supplied catalogue data.\"}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nanswer\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"insufficient_information\",\"answer\":null,\"citations\":[],\"clarification_request\":\"Please provide the SKU or catalogue reference for the Sea Water Cooling Pump Impeller, as it is not present in the supplied catalogue data.\"}"
+    }
+  },
+  {
+    "case_id": "cross_document-019-880f88",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) has a unit price of $420.00 USD, a lead time of 7 days, and a minimum order quantity (MOQ) of 1.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 11.36173762499675,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) has a unit price of $420.00 USD, a lead time of 7 days, and a minimum order quantity (MOQ) of 1.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) has a unit price of $420.00 USD, a lead time of 7 days, and a minimum order quantity (MOQ) of 1.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "answerable-005-237eb9",
+    "definition_hash": "6b7cae8093e6f162",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) costs $420.00 USD per unit with a minimum order quantity of 1. It is not a hazmat item, so no special hazardous\u2011goods handling is required.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"},{\"document_id\":\"sup",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 12.595632457996544,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) costs $420.00 USD per unit with a minimum order quantity of 1. It is not a hazmat item, so no special hazardous\u2011goods handling is required.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"},{\"document_id\":\"sup",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Fuel Injector Nozzle Assembly (SKU SP-102) costs $420.00 USD per unit with a minimum order quantity of 1. It is not a hazmat item, so no special hazardous\u2011goods handling is required.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:3\"},{\"document_id\":\"sup"
+    }
+  }
+]

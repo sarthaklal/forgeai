@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "agent-28bc8feb",
+  "definition_hash": "e7603c417dbf36c0",
+  "development_pass_count": 0,
+  "development_total": 14,
+  "development_rate": 0.0,
+  "development_wilson": {
+    "lower": 0.0,
+    "upper": 0.2153,
+    "n": 14,
+    "k": 0
+  },
+  "holdout_pass_count": 0,
+  "holdout_total": 6,
+  "holdout_rate": 0.0,
+  "holdout_wilson": {
+    "lower": 0.0,
+    "upper": 0.3903,
+    "n": 6,
+    "k": 0
+  },
+  "controls_pass_count": 0,
+  "controls_total": 6,
+  "controls_rate": 0.0,
+  "category_rates": [
+    {
+      "category": "ambiguous",
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "wilson": {
+        "lower": 0.0,
+        "upper": 0.5615,
+        "n": 3,
+        "k": 0
+      }
+    },
+    {
+      "category": "answerable",
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0,
+      "wilson": {
+        "lower": 0.0,
+        "upper": 0.4345,
+        "n": 5,
+        "k": 0
+      }
+    },
+    {
+      "category": "cross_document",
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "wilson": {
+        "lower": 0.0,
+        "upper": 0.5615,
+        "n": 3,
+        "k": 0
+      }
+    },
+    {
+      "category": "refusal",
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "wilson": {
+        "lower": 0.0,
+        "upper": 0.5615,
+        "n": 3,
+        "k": 0
+      }
+    }
+  ],
+  "retrieval_hit_at_k": 1.0,
+  "unsupported_claim_count": 0,
+  "wrong_refusal_count": 0,
+  "judge_abstention_count": 0,
+  "judge_disagreement_count": 0,
+  "operational_error_count": 20,
+  "mean_latency_s": 0.06,
+  "stop_reason": "gate_passed",
+  "iterations": 1,
+  "patches": [
+    {
+      "iteration": 1,
+      "failure_cluster": "The system prompt does not explicitly instruct the model to output JSON with the required fields, causing the model to omit the word 'json' in its response and triggering the API's deterministic gate error.",
+      "failure_category": "prompt_defect",
+      "diff": "--- before\n+++ after\n@@ -1 +1 @@\n-You are an AI agent designed to assist marine purchasing officers and vessel chief engineers in managing spare parts, order costs, minimum order quantities, warranty terms, and hazardous goods shipping rules. You will use the `csv_lookup` tool for spare parts catalogue queries and the `calculator` tool for order cost calculations. You must adhere to a precise, technical, and concise tone and strictly follow the provided guidelines. You must not engage in any tasks or provide information outside the scope of the allowed tasks and required topics. Always cite document_id and locator in your responses. Respond only from the provided evidence and never from memory. If you need clarification, request it explicitly. Your responses should follow the format: status, answer, citations, clarification_request. The evidence budget is 3200 tokens, and you will use the `csv_lookup` and `calculator` tools as needed.\n+You are an AI agent designed to assist marine purc",
+      "before_pass_count": 0,
+      "after_pass_count": 0,
+      "critical_regressions": 0,
+      "decision": "rolled_back",
+      "time_s": 74.89
+    }
+  ]
+}

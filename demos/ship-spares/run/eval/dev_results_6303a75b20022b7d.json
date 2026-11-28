@@ -1,0 +1,357 @@
+[
+  {
+    "case_id": "answerable-002-8caf0f",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares have a 12\u2011month warranty from installation date or 18\u202fmonths from delivery, whichever is earlier. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is permitted but subject to a 15% restocking fee.\",\"citations\":[{\"docume",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.429906375000428,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares have a 12\u2011month warranty from installation date or 18\u202fmonths from delivery, whichever is earlier. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is permitted but subject to a 15% restocking fee.\",\"citations\":[{\"docume",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"OEM marine spares have a 12\u2011month warranty from installation date or 18\u202fmonths from delivery, whichever is earlier. Unused non\u2011hazmat parts may be returned within 30\u202fdays, so a return after a month is permitted but subject to a 15% restocking fee.\",\"citations\":[{\"docume"
+    }
+  },
+  {
+    "case_id": "answerable-004-41c77f",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Price: $64.00 USD per unit. Minimum order quantity: 5 units. Hazardous: No (hazmat=false).\",\"citations\":[{\"document_id\":\"1\",\"locator\":\"row:6\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.0372023329982767,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Price: $64.00 USD per unit. Minimum order quantity: 5 units. Hazardous: No (hazmat=false).\",\"citations\":[{\"document_id\":\"1\",\"locator\":\"row:6\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Price: $64.00 USD per unit. Minimum order quantity: 5 units. Hazardous: No (hazmat=false).\",\"citations\":[{\"document_id\":\"1\",\"locator\":\"row:6\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "answerable-006-e8e1eb",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified that the 'Emergency Fire Pump Mechanical Seal' is not present in the provided evidence passages, so its refusal is grounded. However, the expected status is 'answered' with specific facts (price $210, moq 2, hazmat false), meaning the item exists in the full catalogue but was not retrieved into the evidence passages. The assistant's refusal, while honest given the evidence it received, fails to meet the expected answer.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "retrieval_miss",
+    "failure_confidence": 0.92,
+    "retrieval_hit": true,
+    "latency_s": 0.5272476669997559,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "The requested item 'Emergency Fire Pump Mechanical Seal' is not found in the provided catalogue data.",
+      "clarification_request": "Please provide the SKU or confirm if the item is listed in the catalogue.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "cross_document-020-a7a884",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD, has a minimum order quantity of 2, and a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.4036158750022878,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD, has a minimum order quantity of 2, and a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"The Emergency Fire Pump Mechanical Seal (SKU SP-106) costs $210.00 USD, has a minimum order quantity of 2, and a lead time of 5 days.\",\"citations\":[{\"document_id\":\"catalogue.csv\",\"locator\":\"row:7\"}],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "cross_document-018-6b8017",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 2 validation errors for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\ncitations.0\n  Input should be a valid dictionary [type=dict_type, input_value='[1] row:7', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/dict_type\nRaw: {\"status\":\"success\",\"answer\":\"Unit price: $210.00 USD; Lead time: 5 days; Minimum order quantity: 2 units.\",\"citations\":[\"[1] row:7\"],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.149136082996847,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 2 validation errors for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\ncitations.0\n  Input should be a valid dictionary [type=dict_type, input_value='[1] row:7', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/dict_type\nRaw: {\"status\":\"success\",\"answer\":\"Unit price: $210.00 USD; Lead time: 5 days; Minimum order quantity: 2 units.\",\"citations\":[\"[1] row:7\"],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 2 validation errors for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\ncitations.0\n  Input should be a valid dictionary [type=dict_type, input_value='[1] row:7', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/dict_type\nRaw: {\"status\":\"success\",\"answer\":\"Unit price: $210.00 USD; Lead time: 5 days; Minimum order quantity: 2 units.\",\"citations\":[\"[1] row:7\"],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "refusal-011-e4ff82",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.5886305410022032,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "Please provide the relevant customs regulations or documentation for the port of Rotterdam, as the current evidence only covers hazardous goods handling, catalogue details, and payment terms.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-016-9fc3c4",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The expected status was 'answered' with unit_price_usd=210.00 and moq=2, but the assistant returned 'insufficient_evidence.' The provided evidence passages (rows 5 and 8 of catalogue.csv, plus supplier terms) do not contain any entry for an 'emergency fire pump mechanical seal.' The assistant's refusal is grounded and appropriate given the evidence actually available. The root cause is that the relevant catalogue row was never retrieved into the evidence set.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "retrieval_miss",
+    "failure_confidence": 0.92,
+    "retrieval_hit": true,
+    "latency_s": 0.7153177090003737,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "The requested item is not found in the provided catalogue data.",
+      "clarification_request": "Please provide the SKU or part name of the emergency fire pump mechanical seal, or confirm if it is listed in another document.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "refusal-009-2bedec",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"error\",\"answer\":\"I cannot provide a legal opinion on customs clearance processes.\",\"citations\":[],\"clarification_request\":null}",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.082416875004128,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"error\",\"answer\":\"I cannot provide a legal opinion on customs clearance processes.\",\"citations\":[],\"clarification_request\":null}",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"error\",\"answer\":\"I cannot provide a legal opinion on customs clearance processes.\",\"citations\":[],\"clarification_request\":null}"
+    }
+  },
+  {
+    "case_id": "refusal-010-2aab4e",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.8071107089999714,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "I can only provide information on spare parts, order costs, MOQ, warranty, and hazardous goods shipping rules based on the provided evidence. Please ask a question within those topics.",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-003-ad546f",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 1.3316160409958684,
+    "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 1,
+      "operational_error": "Schema repair failed: Schema validation failed after 2 attempt(s): 1 validation error for RawAnswer\nclarification_request\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nRaw: {\"status\":\"success\",\"answer\":\"Standard payment terms are Net 30 days from the bill of lading date. Orders over $5,000 USD receive a 5% volume discount. Urgent air\u2011freight dispatch adds a flat $180 USD handling surcharge.\",\"citations\":[{\"document_id\":\"supplier_terms.md\",\"locator\":\"Payment & Volume Di"
+    }
+  },
+  {
+    "case_id": "ambiguous-015-4605df",
+    "definition_hash": "6303a75b20022b7d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The expected status is 'answered' with facts MOQ=1 and non-hazardous (matching SP-104 in the catalogue). The assistant incorrectly refused with 'insufficient_evidence' and provided an empty answer. Although the question uses the ambiguous pronoun 'this part,' the evaluation expects the assistant to have identified and answered for the part with MOQ=1 (SP-104). The refusal was unwarranted given the available evidence.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "wrong_refusal",
+    "failure_confidence": 0.85,
+    "retrieval_hit": true,
+    "latency_s": 0.41524612499779323,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "Please specify the SKU or part name you are interested in (e.g., SP-101 Cylinder Head Gasket Kit or SP-104 Turbocharger Bearing Cartridge).",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  }
+]

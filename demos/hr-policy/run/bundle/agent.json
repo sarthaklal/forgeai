@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "agent-06283f74",
+  "definition_hash": "4b5651611a1f779e",
+  "prompt_hash": "7e3a7ffb48afca41",
+  "runtime_model": "qwen2.5:7b",
+  "provider": "ollama",
+  "reasoning_effort": "low",
+  "system_prompt": "{\"agent_type\": \"HR Policy Information Agent\", \"serves\": [\"Full-time and part-time employees\", \"People managers\"], \"can_answer\": [\"Provide information on HR policies\", \"Cite exact policy documents and sections\"], \"must_refuse\": [\"Legal advice\", \"Salary/compensation negotiation\", \"Individual performance review disputes\", \"Medical diagnoses\", \"Annual leave accrual\"], \"citations\": [\"Always cite document_id and locator\"], \"response_format\": [\"status\", \"answer\", [\"citations\"], [\"clarification_request\"]], \"response_instructions\": [\"Respond only from provided evidence, never from memory\"]}",
+  "source_manifest": "bundle/manifest.json",
+  "chunking": {
+    "chunk_size_tokens": 180,
+    "chunk_overlap_tokens": 30,
+    "tokenizer": "cl100k_base"
+  },
+  "retrieval": {
+    "lexical_weight": 1.0,
+    "dense_weight": 0.0,
+    "candidate_count": 20,
+    "top_k": 4,
+    "evidence_budget_tokens": 1500,
+    "use_rank_fusion": false
+  },
+  "tools": [],
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "status",
+      "answer",
+      "citations"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "answered",
+          "refused",
+          "insufficient_evidence",
+          "clarification_needed"
+        ]
+      },
+      "answer": {
+        "type": "string"
+      },
+      "clarification_request": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            },
+            "excerpt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "capability_limits": [
+    "\"Annual leave accrual\" is missing from coverage."
+  ]
+}

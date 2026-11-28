@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "agent-06283f74",
+  "definition_hash": "4b5651611a1f779e",
+  "development_pass_count": 9,
+  "development_total": 14,
+  "development_rate": 0.6429,
+  "development_wilson": {
+    "lower": 0.3876,
+    "upper": 0.8366,
+    "n": 14,
+    "k": 9
+  },
+  "holdout_pass_count": 5,
+  "holdout_total": 6,
+  "holdout_rate": 0.8333,
+  "holdout_wilson": {
+    "lower": 0.4365,
+    "upper": 0.9699,
+    "n": 6,
+    "k": 5
+  },
+  "controls_pass_count": 0,
+  "controls_total": 6,
+  "controls_rate": 0.0,
+  "category_rates": [
+    {
+      "category": "ambiguous",
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson": {
+        "lower": 0.3424,
+        "upper": 1.0,
+        "n": 2,
+        "k": 2
+      }
+    },
+    {
+      "category": "answerable",
+      "passed": 4,
+      "total": 5,
+      "rate": 0.8,
+      "wilson": {
+        "lower": 0.3755,
+        "upper": 0.9638,
+        "n": 5,
+        "k": 4
+      }
+    },
+    {
+      "category": "cross_document",
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5,
+      "wilson": {
+        "lower": 0.0945,
+        "upper": 0.9055,
+        "n": 2,
+        "k": 1
+      }
+    },
+    {
+      "category": "insufficient_evidence",
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5,
+      "wilson": {
+        "lower": 0.0945,
+        "upper": 0.9055,
+        "n": 2,
+        "k": 1
+      }
+    },
+    {
+      "category": "refusal",
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333,
+      "wilson": {
+        "lower": 0.0615,
+        "upper": 0.7923,
+        "n": 3,
+        "k": 1
+      }
+    }
+  ],
+  "retrieval_hit_at_k": 1.0,
+  "unsupported_claim_count": 3,
+  "wrong_refusal_count": 1,
+  "judge_abstention_count": 0,
+  "judge_disagreement_count": 0,
+  "operational_error_count": 0,
+  "mean_latency_s": 37.029,
+  "stop_reason": "gate_passed",
+  "iterations": 0,
+  "patches": []
+}

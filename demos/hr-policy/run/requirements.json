@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "brief_hash": "aec2da817d6dc947",
+  "scope": "The agent will provide clear, helpful, and concise information on HR policies for Northstar Logistics employees, strictly adhering to the provided policy documents.",
+  "audience": "Full-time and part-time employees, plus people managers.",
+  "tone": "Clear, helpful, and concise.",
+  "allowed_tasks": [
+    "Provide information on HR policies",
+    "Cite exact policy documents and sections"
+  ],
+  "required_topics": [
+    {
+      "topic": "Annual leave accrual",
+      "status": "missing",
+      "evidence_spans": [],
+      "tool_dependency": null,
+      "notes": "No relevant evidence found in the provided document corpus."
+    },
+    {
+      "topic": "Sick leave",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "leave_policy.md",
+          "locator": "heading:Sick Leave",
+          "span": "Employees receive 12 days of paid sick leave per year."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document directly states the policy for sick leave, providing strong verbatim evidence."
+    },
+    {
+      "topic": "Parental leave",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "leave_policy.md",
+          "locator": "heading:Parental Leave",
+          "span": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave after 6 months of continuous service."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document provides clear and direct information about the parental leave policy."
+    },
+    {
+      "topic": "Travel & meal reimbursements",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "heading:Meals & Per Diem",
+          "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document provides clear and direct evidence regarding travel and meal reimbursements."
+    },
+    {
+      "topic": "Remote work eligibility",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "heading:Eligibility",
+          "span": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document directly states the eligibility criteria for remote work, which is strong verbatim evidence."
+    },
+    {
+      "topic": "Equipment stipends",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "text",
+          "span": "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year."
+        },
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "text",
+          "span": "Receipts are mandatory. Internet stipends are capped at $50 USD per month."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document provides strong verbatim evidence for the existence of an equipment stipend, including the amount and eligibility criteria."
+    }
+  ],
+  "must_refuse": [
+    "Legal advice",
+    "Salary/compensation negotiation",
+    "Individual performance review disputes",
+    "Medical diagnoses"
+  ],
+  "missing_prerequisites": [
+    "Annual leave accrual"
+  ],
+  "questions": [
+    {
+      "question": "Are there any specific sections or passages from the provided documents that should be prioritized or emphasized?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "Can the agent provide examples or templates for submitting leave requests or expense claims?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "Is there a specific format or language the agent should use when citing policy documents?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "Are there any additional HR policies or documents that should be considered, beyond the provided inventory?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "How should the agent handle requests that fall outside the scope of the provided policy documents?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    }
+  ],
+  "assumptions": [
+    "The agent will strictly adhere to the provided policy documents and will not provide information that is not explicitly stated in them.",
+    "The agent will not provide legal advice, salary/compensation negotiation, individual performance review disputes, or medical diagnoses.",
+    "The agent will provide clear, helpful, and concise information, citing the exact policy document and section."
+  ],
+  "unattended": true
+}

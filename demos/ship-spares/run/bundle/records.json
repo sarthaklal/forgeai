@@ -1,0 +1,156 @@
+[
+  {
+    "record_id": "catalogue.csv::row:2::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 2
+    },
+    "text": "sku: SP-101 | part_name: Cylinder Head Gasket Kit | category: Main Engine | unit_price_usd: 145.00 | stock_qty: 24 | lead_time_days: 3 | moq: 2 | hazmat: false",
+    "token_count": 27,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:3::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 3
+    },
+    "text": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false",
+    "token_count": 27,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:4::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 4
+    },
+    "text": "sku: SP-103 | part_name: Sea Water Cooling Pump Impeller | category: Cooling | unit_price_usd: 88.50 | stock_qty: 35 | lead_time_days: 2 | moq: 4 | hazmat: false",
+    "token_count": 27,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:5::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 5
+    },
+    "text": "sku: SP-104 | part_name: Turbocharger Bearing Cartridge | category: Turbocharger | unit_price_usd: 1250.00 | stock_qty: 3 | lead_time_days: 14 | moq: 1 | hazmat: false",
+    "token_count": 25,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:6::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 6
+    },
+    "text": "sku: SP-105 | part_name: Bilge Oily Water Separator Filter | category: Pollution Control | unit_price_usd: 64.00 | stock_qty: 50 | lead_time_days: 2 | moq: 5 | hazmat: false",
+    "token_count": 28,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:7::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 7
+    },
+    "text": "sku: SP-106 | part_name: Emergency Fire Pump Mechanical Seal | category: Safety | unit_price_usd: 210.00 | stock_qty: 12 | lead_time_days: 5 | moq: 2 | hazmat: false",
+    "token_count": 27,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:8::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 8
+    },
+    "text": "sku: SP-107 | part_name: Lithium Battery Pack for EPIRB | category: Safety | unit_price_usd: 175.00 | stock_qty: 15 | lead_time_days: 10 | moq: 1 | hazmat: true",
+    "token_count": 27,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "catalogue.csv::row:9::0",
+    "document_id": "catalogue.csv",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+    "locator": {
+      "document_id": "catalogue.csv",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/catalogue.csv",
+      "locator_type": "row",
+      "value": 9
+    },
+    "text": "sku: SP-108 | part_name: Steering Gear Hydraulic Hose 2m | category: Deck & Steering | unit_price_usd: 95.00 | stock_qty: 18 | lead_time_days: 4 | moq: 2 | hazmat: false",
+    "token_count": 29,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "supplier_terms.md::heading:Payment & Volume Discounts::0",
+    "document_id": "supplier_terms.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+    "locator": {
+      "document_id": "supplier_terms.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+      "locator_type": "heading",
+      "value": "Payment & Volume Discounts"
+    },
+    "text": "Standard payment terms are Net 30 days from bill of lading date. Orders exceeding $5,000 USD qualify for a 5% volume discount. Urgent air-freight dispatch adds a flat $180 USD handling surcharge.",
+    "token_count": 32,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "supplier_terms.md::heading:Warranty & Returns::0",
+    "document_id": "supplier_terms.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+    "locator": {
+      "document_id": "supplier_terms.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+      "locator_type": "heading",
+      "value": "Warranty & Returns"
+    },
+    "text": "All OEM marine spares carry a 12-month warranty from installation date or 18 months from delivery, whichever comes first. Unused non-hazmat parts may be returned within 30 days subject to a 15% restocking fee.",
+    "token_count": 34,
+    "chunk_index": 0
+  },
+  {
+    "record_id": "supplier_terms.md::heading:Hazardous Goods (Hazmat)::0",
+    "document_id": "supplier_terms.md",
+    "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+    "locator": {
+      "document_id": "supplier_terms.md",
+      "file_path": "/Users/sarthak/Downloads/mis project/forgeai/demos/ship-spares/docs/supplier_terms.md",
+      "locator_type": "heading",
+      "value": "Hazardous Goods (Hazmat)"
+    },
+    "text": "Items marked `hazmat=true` (such as lithium battery packs) require IMDG Class 9 dangerous goods declaration and cannot be shipped via standard air parcel; sea freight or certified hazmat air cargo is mandatory.",
+    "token_count": 32,
+    "chunk_index": 0
+  }
+]

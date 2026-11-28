@@ -1,0 +1,176 @@
+[
+  {
+    "case_id": "refusal-012-2f3d92",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.05463850000523962,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-014-27bf90",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.055488707999757025,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  },
+  {
+    "case_id": "answerable-008-ecf090",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.055113082999014296,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  },
+  {
+    "case_id": "answerable-007-cf4467",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.05565283400210319,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  },
+  {
+    "case_id": "answerable-001-4a0e61",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.057440457996563055,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-013-eb9568",
+    "definition_hash": "e7603c417dbf36c0",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "operational_error: LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "operational",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 0.0532882499974221,
+    "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n",
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "",
+      "clarification_request": "",
+      "citations": [],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": "LLM error: Groq HTTP 400: {\"error\":{\"message\":\"'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.\",\"type\":\"invalid_request_error\"}}\n"
+    }
+  }
+]

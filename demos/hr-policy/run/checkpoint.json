@@ -1,0 +1,18 @@
+{
+  "completed_stages": [
+    "ingest",
+    "intake",
+    "agent_gen",
+    "eval_gen",
+    "baseline_eval",
+    "repair",
+    "holdout_eval"
+  ],
+  "run_id": "run-3eafe73c",
+  "overlap_stats": {
+    "development": {
+      "mean": 0.13814132803365983,
+      "max": 0.20588235294117646
+    }
+  }
+}

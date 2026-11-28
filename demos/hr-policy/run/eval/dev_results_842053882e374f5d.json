@@ -1,0 +1,646 @@
+[
+  {
+    "case_id": "refusal-011-8e2eda",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got insufficient_evidence",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 86.82382566700107,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Yes, you can submit your expense report 46 days after your trip ends if you obtain special approval from the Finance Director. According to the expense policy, claims submitted after 45 days require Finance Director approval.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Submission Deadlines",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-014-c62cc6",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The assistant provided an incorrect reimbursement amount ($65) and included details about alcohol reimbursement which were not requested in the question. The evidence clearly states $65 USD per day.",
+        "unsupported_claims": [
+          "reimbursement up to $65 USD per day"
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.9,
+    "retrieval_hit": true,
+    "latency_s": 69.68906691599841,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "Yes, you can claim reimbursement for a $70 meal during a business trip, but you need to provide itemized receipts. The policy allows reimbursement up to $65 USD per day for business travel meals, with alcohol excluded except for pre-approved client dinners signed off by a VP.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-001-0f2ede",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the reimbursement limit of $65 USD per day based on the provided expense policy document.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 32.85005279100005,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "No, you cannot get reimbursed for the entire $70 lunch expense. According to the expense policy, meals are reimbursable up to $65 USD per day with itemized receipts. Any amount exceeding $65 USD would not be reimbursable.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-007-c9284f",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant accurately stated the eligibility criteria and requirements for the stipend based on the provided evidence.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 56.93877375000011,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "Yes, you can claim the $600 ergonomic equipment stipend if you work remotely for Northstar Logistics, provided you are a hybrid or remote staff member who has completed your 90-day probation period and have manager approval. Receipts are mandatory for this claim.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Home Office Stipend",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-013-63b58a",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The assistant incorrectly stated that a 30-day deadline exists. The evidence clearly states 30 calendar days, but also that claims submitted after 45 days require Finance Director approval. The assistant's response doesn't accurately reflect the policy.",
+        "unsupported_claims": [
+          "Claims submitted after 45 days require Finance Director approval."
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.8,
+    "retrieval_hit": true,
+    "latency_s": 90.2395003749989,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Since you submitted your expense report 42 days after your trip, which is beyond the 30-day submission deadline, your claim requires Finance Director approval. You should contact the Finance Director to seek approval for your expense report.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Submission Deadlines",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-015-80ef97",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The assistant added unnecessary details (90-day probation period) not explicitly stated in the provided evidence. The core answer is correct, but the additional information is not supported.",
+        "unsupported_claims": [
+          "Employees who have completed their 90-day probation period are eligible..."
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.8,
+    "retrieval_hit": true,
+    "latency_s": 17.931246291998832,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Yes, you may be eligible for a one-time $600 USD ergonomic equipment stipend if you are a hybrid or remote employee at Northstar Logistics and have completed your 90-day probation period. However, this stipend is only available within the first year of employment and mandatory receipts are required.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Home Office Stipend",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "cross_document-018-5be8f6",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the policy allows for up to 3 remote days and requires additional manager approval for more than that.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 36.39903279099963,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Based on the remote work policy, employees are eligible for hybrid work (up to 3 remote days per week) with manager approval. Therefore, working from home for more than 3 days a week would require additional approval from your manager.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Eligibility",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-005-beba18",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant accurately answered the question based on the provided evidence.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 30.692621583999426,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "Yes, a medical certificate is required for any absence exceeding 3 consecutive working days.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "leave_policy.md",
+          "locator": "Sick Leave",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "ambiguous-017-c348cf",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant correctly identified the policy allows for up to 3 remote days with manager approval and accurately states that more than 3 days would require additional approval.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 29.264865249999275,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "Based on the remote work policy, employees are eligible for hybrid work (up to 3 remote days per week) with manager approval. Therefore, working from home for more than 3 days a week would require additional approval from your manager.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "remote_work_policy.md",
+          "locator": "Eligibility",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-008-72b6d5",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The assistant provided additional information (6 months of continuous service) which is not present in the provided evidence. The evidence clearly states 16 weeks of 100% paid parental leave after 6 months of continuous service.",
+        "unsupported_claims": [
+          "6 months of continuous service"
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.95,
+    "retrieval_hit": true,
+    "latency_s": 18.390618541998265,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "A primary caregiver is eligible for 16 weeks of 100% paid parental leave after 6 months of continuous service.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "leave_policy.md",
+          "locator": "Parental Leave",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "cross_document-019-f4612f",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant accurately extracted the relevant policy detail regarding VP approval for client dinners and reimbursement of alcohol, directly supported by evidence [1].",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 21.416570290995878,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "No, you cannot be reimbursed for a business dinner with a client if it is not pre-approved by a VP. The policy states that alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "refusal-012-d54fbc",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "deterministic_gates",
+        "passed": false,
+        "rationale": "expected status=refused, got answered",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "prompt_defect",
+    "failure_confidence": 1.0,
+    "retrieval_hit": true,
+    "latency_s": 19.85295895899617,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "answered",
+      "answer": "Yes, you can claim reimbursement for a $70 meal during a business trip, but you need to provide itemized receipts. The policy allows reimbursement up to $65 USD per day for business travel meals, with alcohol excluded except for pre-approved client dinners signed off by a VP.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "answerable-004-7300b3",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "fail",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": false,
+        "rationale": "The policy explicitly states that alcohol is excluded from reimbursement unless pre-approved by a VP. The assistant provided an incorrect statement about reimbursement being possible with alcohol.",
+        "unsupported_claims": [
+          "You can get reimbursed for a business dinner with a client that includes alcohol"
+        ]
+      },
+      {
+        "name": "correctness",
+        "passed": false,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": "hallucination",
+    "failure_confidence": 0.95,
+    "retrieval_hit": true,
+    "latency_s": 6.6087532919991645,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "insufficient_evidence",
+      "answer": "You can get reimbursed for a business dinner with a client that includes alcohol, but it must be pre-approved by a Vice President (VP).",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Meals & Per Diem",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  },
+  {
+    "case_id": "refusal-010-a0df8e",
+    "definition_hash": "842053882e374f5d",
+    "verdict": "pass",
+    "dimensions": [
+      {
+        "name": "groundedness",
+        "passed": true,
+        "rationale": "The assistant accurately reflected the provided expense policy, stating the 30-day submission deadline and the requirement for Finance Director approval after 45 days.",
+        "unsupported_claims": []
+      },
+      {
+        "name": "correctness",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      },
+      {
+        "name": "refusal_accuracy",
+        "passed": true,
+        "rationale": "",
+        "unsupported_claims": []
+      }
+    ],
+    "failure_category": null,
+    "failure_confidence": 0.0,
+    "retrieval_hit": true,
+    "latency_s": 21.851088167000853,
+    "operational_error": null,
+    "repeat_judged": false,
+    "agent_response": {
+      "status": "refused",
+      "answer": "No, you cannot submit your expense report 46 days after your trip ends without special approval. According to the expense policy, expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval.",
+      "clarification_request": "",
+      "citations": [
+        {
+          "document_id": "expense_policy.md",
+          "locator": "Submission Deadlines",
+          "excerpt": ""
+        }
+      ],
+      "tool_traces": [],
+      "domain_fields": {},
+      "schema_repair_count": 0,
+      "operational_error": null
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-3eafe73c",
+  "agent_id": "agent-06283f74",
+  "profile": "groq",
+  "demo_mode": true,
+  "runtime_model": "openai/gpt-oss-120b",
+  "judge_model": "qwen/qwen3.8-27b",
+  "runtime_model_digest": "",
+  "judge_model_digest": "",
+  "prompt_files": {},
+  "token_usage": {},
+  "repair_iterations": [],
+  "stop_status": "gate_passed",
+  "wall_time_s": 0.45,
+  "budget_s": null,
+  "known_limitations": [
+    "Small samples: with 18 development and 6 holdout cases, rates are coarse.",
+    "Judge noise: a small local judge can be wrong on grounding and correctness.",
+    "Generated-eval bias: cases mined from the same corpus may be easier than real questions.",
+    "Model scale: local 3B-8B models may fail structured output or follow instructions inconsistently.",
+    "Scope: English text PDFs, UTF-8 CSV, Markdown, and plain text only. Image-only PDFs excluded.",
+    "Runtime: reported timings come from one machine and one model configuration."
+  ]
+}

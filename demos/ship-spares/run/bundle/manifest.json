@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "corpus-78a4f2158511a044",
+  "source_digest": "78a4f2158511a044",
+  "files": [
+    {
+      "path": "catalogue.csv",
+      "doc_id": "catalogue.csv",
+      "hash": "a7a5d81569a2400e",
+      "record_count": 8,
+      "parser_warnings": []
+    },
+    {
+      "path": "supplier_terms.md",
+      "doc_id": "supplier_terms.md",
+      "hash": "0e14a7aa1d31a00a",
+      "record_count": 3,
+      "parser_warnings": []
+    }
+  ],
+  "excluded_files": [],
+  "record_count": 11,
+  "tokenizer": "cl100k_base",
+  "chunk_size_tokens": 180,
+  "chunk_overlap_tokens": 30
+}

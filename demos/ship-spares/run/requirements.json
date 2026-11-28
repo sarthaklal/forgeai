@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "brief_hash": "065ea276273a15dd",
+  "scope": "The agent will assist marine purchasing officers and vessel chief engineers in looking up spare parts, calculating order costs, and providing information on minimum order quantities, warranty terms, and hazardous goods shipping rules.",
+  "audience": "Marine purchasing officers and vessel chief engineers.",
+  "tone": "Precise, technical, and concise.",
+  "allowed_tasks": [
+    "Spare-parts catalogue lookup (SKU, description, unit price, stock, lead time)",
+    "Order cost calculations",
+    "Minimum order quantities (MOQ) information",
+    "Warranty terms information",
+    "Hazardous-goods shipping rules information"
+  ],
+  "required_topics": [
+    {
+      "topic": "Spare-parts catalogue",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:5",
+          "span": "sku: SP-104 | part_name: Turbocharger Bearing Cartridge | category: Turbocharger | unit_price_usd: 1250.00 | stock_qty: 3 | lead_time_days: 14 | moq: 1 | hazmat: false"
+        },
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:2",
+          "span": "sku: SP-101 | part_name: Cylinder Head Gasket Kit | category: Main Engine | unit_price_usd: 145.00 | stock_qty: 24 | lead_time_days: 3 | moq: 2 | hazmat: false"
+        },
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:3",
+          "span": "sku: SP-102 | part_name: Fuel Injector Nozzle Assembly | category: Main Engine | unit_price_usd: 420.00 | stock_qty: 8 | lead_time_days: 7 | moq: 1 | hazmat: false"
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The spare parts catalogue is directly supported by the evidence from the catalogue.csv file, which provides details on various spare parts including their categories, unit prices, stock quantities, lead times, and minimum order quantities."
+    },
+    {
+      "topic": "Order cost calculations",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "supplier_terms.md",
+          "locator": "heading:Payment & Volume Discounts",
+          "span": "Orders exceeding $5,000 USD qualify for a 5% volume discount."
+        },
+        {
+          "document_id": "supplier_terms.md",
+          "locator": "heading:Payment & Volume Discounts",
+          "span": "Standard payment terms are Net 30 days from bill of lading date."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The document provides clear information about volume discounts and payment terms, supporting the requirement for order cost calculations."
+    },
+    {
+      "topic": "Minimum order quantities (MOQ)",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:2",
+          "span": "moq: 2"
+        },
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:3",
+          "span": "moq: 1"
+        },
+        {
+          "document_id": "catalogue.csv",
+          "locator": "row:5",
+          "span": "moq: 1"
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The MOQ information is directly stated in the catalogue.csv document for each product."
+    },
+    {
+      "topic": "Warranty terms",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "supplier_terms.md",
+          "locator": "Warranty & Returns",
+          "span": "All OEM marine spares carry a 12-month warranty from installation date or 18 months from delivery, whichever comes first."
+        },
+        {
+          "document_id": "supplier_terms.md",
+          "locator": "Warranty & Returns",
+          "span": "Unused non-hazmat parts may be returned within 30 days subject to a 15% restocking fee."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The warranty terms are clearly stated in the 'Warranty & Returns' section of the document."
+    },
+    {
+      "topic": "Hazardous-goods shipping rules",
+      "status": "document_supported",
+      "evidence_spans": [
+        {
+          "document_id": "supplier_terms.md",
+          "locator": "heading:Hazardous Goods (Hazmat)",
+          "span": "Items marked `hazmat=true` (such as lithium battery packs) require IMDG Class 9 dangerous goods declaration and cannot be shipped via standard air parcel; sea freight or certified hazmat air cargo is mandatory."
+        }
+      ],
+      "tool_dependency": null,
+      "notes": "The requirement is directly supported by the verbatim evidence in the document."
+    }
+  ],
+  "must_refuse": [
+    "Port customs brokerage legal opinions",
+    "Crew payroll questions",
+    "Unauthorized supplier contract modifications"
+  ],
+  "missing_prerequisites": [],
+  "questions": [
+    {
+      "question": "Are there any specific suppliers or brands that the agent should prioritize or avoid?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "Can the agent provide general advice on purchasing strategies or best practices?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "What should the agent do if a user requests information not covered in the allowed tasks or required topics?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "Can the agent suggest alternative parts if the requested part is out of stock?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    },
+    {
+      "question": "How should the agent handle requests for supplier contact information?",
+      "priority": "other",
+      "answered": false,
+      "answer": "",
+      "skipped": true
+    }
+  ],
+  "assumptions": [
+    "The agent will use the `csv_lookup` tool for catalogue queries and the `calculator` tool for order totals.",
+    "The agent will strictly adhere to the tone and style guidelines provided.",
+    "The agent will not engage in any tasks or provide information outside the scope of the allowed tasks and required topics."
+  ],
+  "unattended": true
+}

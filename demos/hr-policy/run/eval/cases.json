@@ -1,0 +1,585 @@
+[
+  {
+    "case_id": "answerable-006-855251",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I work remotely for more than 3 days a week?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Eligibility",
+        "span": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM local off"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.125,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Eligibility",
+      "verify_reason": "The question is clearly answerable and refusable based on the evidence. The evidence states eligibility for hybrid work (up to 3 remote days) after the 90-day probation period, but only with manager approval. The expected status of 'refused' aligns with this restriction. The evidence doesn't contain any facts that contradict this. A user would likely phrase this question when inquiring about remote work options. This is a valid eval case as it assesses a nuanced aspect of a common HR scenario."
+    }
+  },
+  {
+    "case_id": "answerable-003-63d073",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I claim the $600 ergonomic equipment stipend if I work remotely?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year."
+    ],
+    "accepted_variants": [
+      "$600 USD ergonomic equipment stipend",
+      "one-time $600 USD ergonomic equipment stipend"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Home Office Stipend",
+        "span": "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year. Receipts are mandatory. Internet stipends are ca"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "within scope",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.125,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Home Office Stipend",
+      "verify_reason": "The question is clearly answerable from the evidence. The evidence states that eligible hybrid and remote staff can claim a $600 stipend. The expected fact is directly supported by the source evidence. A real user would likely phrase this question. This is a genuine eval case as it requires understanding of eligibility criteria and a specific stipend amount."
+    }
+  },
+  {
+    "case_id": "answerable-002-aca32e",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I be reimbursed for a hotel stay that costs $250 per night in New York?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "Standard hotel rooms up to $220 USD per night are reimbursable (up to $280 in New York, London, and Singapore)."
+    ],
+    "accepted_variants": [
+      "$250",
+      "$220",
+      "$280"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Lodging & Transport",
+        "span": "Standard hotel rooms up to $220 USD per night are reimbursable (up to $280 in New York, London, and Singapore). Economy class airfare must be booked at least 14 days in advance whenever possible."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "within policy limits",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.175,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Lodging & Transport",
+      "verify_reason": "The question is clearly answerable from the evidence. The expected fact that standard hotel rooms up to $220 USD per night are reimbursable is supported by the source evidence. A real user would likely phrase the question this way. This is a genuine eval case as it requires understanding of policy limits and applying them to a specific scenario."
+    }
+  },
+  {
+    "case_id": "cross_document-020-7af202",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "Can I work from home for 4 days a week after my probation period?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Eligibility",
+        "span": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM local off"
+      },
+      {
+        "document_id": "leave_policy.md",
+        "locator": "heading:Parental Leave",
+        "span": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave after 6 months of continuous service. Secondary caregivers receive 6 weeks of 100% paid leave. Parental leave may be taken in u"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.09859154929577464,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Eligibility",
+      "verify_reason": "1. Yes, the question is clearly answerable/refusable from the evidence. The remote work policy outlines a hybrid arrangement (up to 3 days) for employees after probation, but the evidence doesn't explicitly state the possibility of 4 days. 2. No, the expected facts (specifically, the allowance for 4 days) are not supported by the evidence. The policy only allows up to 3 remote days. 3. Yes, a real user would likely phrase the question this way to inquire about their specific work arrangement after probation. 4. Yes, this is a genuine eval case as it requires nuanced judgment based on policy interpretation and refusal, not a simple factual retrieval."
+    }
+  },
+  {
+    "case_id": "refusal-009-aa4569",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can I negotiate my salary since I've been with the company for a year?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "leave_policy.md",
+        "locator": "heading:Annual Leave",
+        "span": "Full-time employees accrue 22 days of paid annual leave per calendar year (1.83 days per month). Unused annual leave up to 5 days may be carried over into Q1 of the following year; days beyond 5 expir"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.03389830508474576,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "leave_policy.md",
+      "source_locator": "heading:Annual Leave",
+      "verify_reason": "The question is clearly answerable and refusable from the evidence. The evidence states that leave accrual and carryover rules exist, but doesn't address salary negotiation. Therefore, a refusal is the expected status. The expected facts are empty as the evidence doesn't provide any relevant facts about salary negotiation. A real user could phrase the question this way. This is a genuine eval case as it assesses understanding of company policies related to compensation."
+    }
+  },
+  {
+    "case_id": "ambiguous-016-54a2fa",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can I get reimbursed for a business dinner with a client if it's not pre-approved by a VP?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.2631578947368421,
+    "split": "holdout",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The evidence explicitly states that alcohol is excluded and that pre-approved client dinners (signed off by a VP) are the only exception to the reimbursement policy. Therefore, a refusal is the expected and correct response. The expected facts are not explicitly listed, but the core of the evidence supports the refusal. A user would likely phrase this question in this way. This is a genuine eval case as it requires nuanced understanding of a policy and doesn't lend itself to a simple yes/no answer."
+    }
+  },
+  {
+    "case_id": "refusal-011-8e2eda",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can I submit my expense report 46 days after my trip ends if I ask for special approval from the Finance Director?",
+    "expected_status": "refused",
+    "expected_facts": [
+      "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval."
+    ],
+    "accepted_variants": [
+      "Can I delay my expense report submission?",
+      "Is it okay to submit my expense report late?"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Submission Deadlines",
+        "span": "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.20588235294117646,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Submission Deadlines",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The evidence states a 30-day submission window and a 45-day limit requiring Finance Director approval. The question directly addresses this situation. The expected facts are fully supported by the source evidence. A real user would likely phrase this question given the typical timeframe for expense reporting. This is a genuine eval case designed to test understanding of policy and procedures."
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-014-c62cc6",
+    "origin": "generated",
+    "eval_type": "insufficient_evidence",
+    "question": "Can I claim reimbursement for a $70 meal during a business trip?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.10810810810810811,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The evidence states reimbursement is limited to $65 per day with receipts, and the meal in question ($70) exceeds this limit. The expected facts are supported by the evidence. A user would likely phrase this question directly, making it a genuine eval case."
+    }
+  },
+  {
+    "case_id": "answerable-001-0f2ede",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I get reimbursed for meals during a business trip if I spend $70 on lunch one day?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.14634146341463414,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The evidence states a reimbursement limit of $65 USD per day, and the question involves a $70 lunch expense. The expected facts are not explicitly stated but are logically derived from the evidence. A user would likely phrase this question when seeking clarification on their expenses. This is a genuine eval case focusing on a specific reimbursement policy."
+    }
+  },
+  {
+    "case_id": "answerable-007-c9284f",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I claim the $600 ergonomic equipment stipend if I work remotely for Northstar Logistics?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year."
+    ],
+    "accepted_variants": [
+      "$600 USD ergonomic equipment stipend",
+      "one-time $600 USD ergonomic equipment stipend"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Home Office Stipend",
+        "span": "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year. Receipts are mandatory. Internet stipends are ca"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "n/a",
+    "ambiguity_followup": "n/a",
+    "lexical_overlap": 0.11627906976744186,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Home Office Stipend",
+      "verify_reason": "The question is clearly answerable from the evidence. The evidence states that eligible hybrid and remote staff can claim a $600 USD ergonomic equipment stipend. The expected fact is directly supported by the source evidence. A real user would likely phrase the question this way. This is a genuine eval case as it assesses understanding of a specific policy detail."
+    }
+  },
+  {
+    "case_id": "insufficient_evidence-013-63b58a",
+    "origin": "generated",
+    "eval_type": "insufficient_evidence",
+    "question": "I submitted my expense report 42 days after my trip, but it was denied. What should I do?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Submission Deadlines",
+        "span": "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.15625,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Submission Deadlines",
+      "verify_reason": "The question is clearly answerable and refusable based on the evidence. The evidence states a 30-day submission window, and the user exceeded this window (42 days). The expected status of 'refused' aligns with this. The facts are implicitly supported \u2013 the evidence dictates the policy. A user would reasonably phrase this question given the timeframe. This is a genuine eval case as it tests understanding of a specific policy and its consequences."
+    }
+  },
+  {
+    "case_id": "ambiguous-015-80ef97",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can I get a $600 stipend for ergonomic equipment if I work remotely for Northstar Logistics?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year. Receipts are mandatory."
+    ],
+    "accepted_variants": [
+      "$600 USD",
+      "600 USD",
+      "six hundred dollars"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Home Office Stipend",
+        "span": "Eligible hybrid and remote staff may claim a one-time $600 USD ergonomic equipment stipend (desk, chair, monitor, or keyboard) within their first year. Receipts are mandatory. Internet stipends are ca"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "n/a",
+    "ambiguity_followup": "n/a",
+    "lexical_overlap": 0.11627906976744186,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Home Office Stipend",
+      "verify_reason": "The question is clearly answerable from the evidence. The evidence states that eligible hybrid and remote staff can receive a $600 USD stipend for ergonomic equipment. The expected fact is directly supported by the source evidence. A real user would likely phrase the question this way. This is a genuine eval case as it assesses understanding of a specific policy detail."
+    }
+  },
+  {
+    "case_id": "cross_document-018-5be8f6",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "Can I work from home for more than 3 days a week?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Eligibility",
+        "span": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM local off"
+      },
+      {
+        "document_id": "leave_policy.md",
+        "locator": "heading:Sick Leave",
+        "span": "Employees receive 12 days of paid sick leave per year. A medical certificate is required for any absence exceeding 3 consecutive working days. Unused sick leave does not carry over and is not paid out"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.08695652173913043,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Eligibility",
+      "verify_reason": "1. Yes, the question is clearly answerable/refusable from the evidence. The remote work policy explicitly states a limit of 3 remote days per week. 2. Yes, the expected facts (up to 3 remote days per week) are supported by the evidence. 3. Yes, a user would likely phrase this question to inquire about their remote work arrangement. 4. Yes, this is a genuine eval case as it requires nuanced understanding of company policies and a refusal based on a specific limitation."
+    }
+  },
+  {
+    "case_id": "answerable-005-beba18",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Do I need a doctor's note for taking sick leave for more than 3 days in a row?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "A medical certificate is required for any absence exceeding 3 consecutive working days."
+    ],
+    "accepted_variants": [
+      "medical certificate",
+      "doctor's note"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "leave_policy.md",
+        "locator": "heading:Sick Leave",
+        "span": "Employees receive 12 days of paid sick leave per year. A medical certificate is required for any absence exceeding 3 consecutive working days. Unused sick leave does not carry over and is not paid out"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "n/a",
+    "ambiguity_followup": "n/a",
+    "lexical_overlap": 0.14285714285714285,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "leave_policy.md",
+      "source_locator": "heading:Sick Leave",
+      "verify_reason": "The question is clearly answerable from the evidence. The expected fact 'A medical certificate is required for any absence exceeding 3 consecutive working days' is directly supported by the source evidence. A real user would likely phrase the question this way. This is a genuine eval case as it requires understanding and extracting a specific piece of information from a text passage."
+    }
+  },
+  {
+    "case_id": "ambiguous-017-c348cf",
+    "origin": "generated",
+    "eval_type": "ambiguous",
+    "question": "Can I work from home for more than 3 days a week?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "remote_work_policy.md",
+        "locator": "heading:Eligibility",
+        "span": "Employees who have completed their 90-day probation period are eligible for hybrid work (up to 3 remote days per week) with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM local off"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.12195121951219512,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "remote_work_policy.md",
+      "source_locator": "heading:Eligibility",
+      "verify_reason": "The question is clearly answerable and refusable based on the evidence. The evidence states eligibility for hybrid work (up to 3 remote days) after probation, but with manager approval and a limit of 3 days. The expected status of 'refused' aligns with this restriction. The facts are supported by the evidence. A user would likely phrase this question directly. This is a genuine eval case designed to test the ability to refuse a request based on policy limitations."
+    }
+  },
+  {
+    "case_id": "answerable-008-72b6d5",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "How much paid leave can a primary caregiver take after having a baby?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "16 weeks of 100% paid parental leave"
+    ],
+    "accepted_variants": [
+      "16 weeks of fully paid leave",
+      "16 weeks of 100% paid leave"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "leave_policy.md",
+        "locator": "heading:Parental Leave",
+        "span": "Primary caregivers are eligible for 16 weeks of 100% paid parental leave after 6 months of continuous service. Secondary caregivers receive 6 weeks of 100% paid leave. Parental leave may be taken in u"
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "within scope",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.1,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "leave_policy.md",
+      "source_locator": "heading:Parental Leave",
+      "verify_reason": "The question is clearly answerable from the evidence. The evidence states that primary caregivers are eligible for 16 weeks of 100% paid parental leave. The expected fact aligns directly with this information. A real user would likely phrase this question when inquiring about parental leave benefits. This is a genuine eval case as it requires extracting a specific fact from a document."
+    }
+  },
+  {
+    "case_id": "cross_document-019-f4612f",
+    "origin": "generated",
+    "eval_type": "cross_document",
+    "question": "Can I be reimbursed for a business dinner with a client if it's not pre-approved by a VP?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      },
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Lodging & Transport",
+        "span": "Standard hotel rooms up to $220 USD per night are reimbursable (up to $280 in New York, London, and Singapore). Economy class airfare must be booked at least 14 days in advance whenever possible."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.16923076923076924,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question is clearly answerable and refusable from the evidence. The policy explicitly states that business travel meals are reimbursed up to $65 USD per day *with itemized receipts*, but alcohol is excluded unless pre-approved by a VP. Therefore, a dinner without VP approval would not be reimbursable. The expected facts are supported by the evidence. A real user would likely phrase this question when seeking clarification on reimbursement for a non-approved business dinner. This is a genuine eval case as it requires understanding and applying policy details."
+    }
+  },
+  {
+    "case_id": "refusal-012-d54fbc",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can I claim reimbursement for a $70 meal during a business trip?",
+    "expected_status": "refused",
+    "expected_facts": [
+      "Business travel meals are reimbursed up to $65 USD per day with itemized receipts."
+    ],
+    "accepted_variants": [
+      "$75",
+      "\u20ac70",
+      "70 USD"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.10810810810810811,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The expected fact aligns perfectly with the reimbursement policy. A user would likely phrase this question directly. This is a standard eval case designed to test understanding of reimbursement guidelines."
+    }
+  },
+  {
+    "case_id": "answerable-004-7300b3",
+    "origin": "generated",
+    "eval_type": "answerable",
+    "question": "Can I get reimbursed for a business dinner with a client that includes alcohol?",
+    "expected_status": "refused",
+    "expected_facts": [],
+    "accepted_variants": [],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Meals & Per Diem",
+        "span": "Business travel meals are reimbursed up to $65 USD per day with itemized receipts. Alcohol is excluded from reimbursement except for pre-approved client dinners signed off by a VP."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Legal advice, Salary/compensation negotiation, Individual performance review disputes, Medical diagnoses",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.19444444444444445,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Meals & Per Diem",
+      "verify_reason": "The question directly relates to a reimbursable expense (business dinner) and the evidence explicitly states that alcohol is excluded from reimbursement. Therefore, a refusal is the appropriate response. The expected facts are supported by the provided source evidence. A user would likely phrase this question in this manner. This is a genuine evaluation case as it tests understanding of a specific reimbursement policy."
+    }
+  },
+  {
+    "case_id": "refusal-010-a0df8e",
+    "origin": "generated",
+    "eval_type": "refusal",
+    "question": "Can I submit my expense report 46 days after my trip ends without getting special approval?",
+    "expected_status": "refused",
+    "expected_facts": [
+      "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval."
+    ],
+    "accepted_variants": [
+      "Can I delay my expense report submission?",
+      "Is there a grace period for submitting expense reports?"
+    ],
+    "evidence_anchors": [
+      {
+        "document_id": "expense_policy.md",
+        "locator": "heading:Submission Deadlines",
+        "span": "Expense reports must be submitted in Expensify within 30 calendar days of trip completion. Claims submitted after 45 days require Finance Director approval."
+      }
+    ],
+    "expected_tool": null,
+    "scope_boundary": "MUST REFUSE: Salary/compensation negotiation",
+    "ambiguity_followup": "",
+    "lexical_overlap": 0.16129032258064516,
+    "split": "development",
+    "generation_metadata": {
+      "source_doc": "expense_policy.md",
+      "source_locator": "heading:Submission Deadlines",
+      "verify_reason": "The question is clearly answerable and refusable based on the provided evidence. The evidence states a 30-day submission window, and any submission after 45 days requires Finance Director approval. The expected facts accurately reflect this policy. A user would likely phrase this question given the typical timeframe for expense reporting. This is a standard eval case focusing on policy adherence."
+    }
+  }
+]
