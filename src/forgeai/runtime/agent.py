@@ -51,6 +51,26 @@ class RawAnswer(BaseModel):
     citations: list[Any] = []
 
 
+def _format_answer_text(val: Any, indent: int = 0) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, str):
+        return val
+    if isinstance(val, dict):
+        lines = []
+        pad = "  " * indent
+        for k, v in val.items():
+            label = str(k).replace("_", " ")
+            if isinstance(v, (dict, list)):
+                lines.append(f"{pad}• {label}:\n{_format_answer_text(v, indent + 1)}")
+            else:
+                lines.append(f"{pad}• {label}: {v}")
+        return "\n".join(lines)
+    if isinstance(val, list):
+        return "\n".join(_format_answer_text(x, indent) for x in val)
+    return str(val)
+
+
 class AgentRuntime:
     """Loads an agent bundle and answers questions."""
 
@@ -144,16 +164,8 @@ class AgentRuntime:
 
         # 6. Build response
         if raw_answer:
-            ans_str = (
-                " ".join(str(x) for x in raw_answer.answer)
-                if isinstance(raw_answer.answer, list)
-                else str(raw_answer.answer or "")
-            )
-            clar_str = (
-                " ".join(str(x) for x in raw_answer.clarification_request)
-                if isinstance(raw_answer.clarification_request, list)
-                else str(raw_answer.clarification_request or "")
-            )
+            ans_str = _format_answer_text(raw_answer.answer)
+            clar_str = _format_answer_text(raw_answer.clarification_request)
             raw_status = raw_answer.status.lower().strip()
             if raw_status in ("success", "ok"):
                 raw_status = "answered"
