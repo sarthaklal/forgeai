@@ -40,26 +40,26 @@ ForgeAI turns a document corpus into an evaluated assistant with strict anti-hal
 
 ```mermaid
 flowchart TD
-    IN["Brief + Source Docs (PDF, CSV, MD, TXT)"] --> ING["1. Ingest and Chunking\nStable page / row / heading locators"]
-    ING --> IDX["2. SQLite FTS5 Index\nBM25 + Stopword Filter + SKU Boost"]
-    IDX --> INT["3. Intake and Groundability\nScope, refusals, topic coverage map"]
-    INT --> GEN["4. Agent Bundle Generator\nSystem prompt, retrieval budget and tools"]
-    GEN --> EVALGEN["5. Stratified Eval Generator\nCross-family verifier (eval_verify != eval_gen)"]
+    IN["Brief + Source Docs (PDF, CSV, MD, TXT)"] --> ING["1. Ingest and Chunking (Page / Row / Heading Locators)"]
+    ING --> IDX["2. SQLite FTS5 Index (BM25 + Stopwords + SKU Boost)"]
+    IDX --> INT["3. Intake and Groundability Coverage Map"]
+    INT --> GEN["4. Agent Bundle Generator (Prompt + Budget + Tools)"]
+    GEN --> EVALGEN["5. Stratified Eval Gen + Cross-Family Verifier"]
 
-    EVALGEN --> BASE["6. Baseline Dev Evaluation\nDeterministic Gates + Cross-Family Judge"]
-    BASE --> GATE{"Pass Rate >= 90%\nor Max Iterations?"}
+    EVALGEN --> BASE["6. Baseline Eval (Deterministic Gates + Judge)"]
+    BASE --> GATE{"Pass Rate >= 90% or Max Iterations?"}
 
-    GATE -- "No" --> CRITIC["7. Critic and Prompt Patch\nDiagnose misses / hallucinations / refusals"]
+    GATE -- "No" --> CRITIC["7. Critic Diagnosis and Prompt Patch"]
     CRITIC --> REEVAL["Re-evaluate Dev Split"]
-    REEVAL --> PROMO{"Net Gain >= +2\nor Critical Fix?"}
+    REEVAL --> PROMO{"Net Gain >= +2 or Critical Fix?"}
     PROMO -- "Promote" --> GATE
     PROMO -- "Rollback" --> HOLD
 
-    GATE -- "Yes" --> HOLD["8. Holdout and Control Eval\n95% Wilson Confidence Intervals"]
-    HOLD --> SERVE["9. FastAPI Web Chat UI and CLI\nGrounded answers with citation chips"]
+    GATE -- "Yes" --> HOLD["8. Holdout Eval + 95% Wilson Scorecard"]
+    HOLD --> SERVE["9. FastAPI Web Chat UI and CLI (Cited Answers)"]
 
-    BASE -. "Quota Limit Hit" .-> PAUSE["checkpoint.json\nExit 3 (paused_quota) -> --resume"]
-    PAUSE -. "Resume" .-> BASE
+    BASE -. "Quota Limit Hit" .-> PAUSE["checkpoint.json -> Exit 3 (paused_quota)"]
+    PAUSE -. "--resume" .-> BASE
 
     style IN fill:#1e293b,stroke:#38bdf8,color:#f8fafc
     style IDX fill:#0f172a,stroke:#818cf8,color:#f8fafc
@@ -151,11 +151,11 @@ ForgeAI is structured as a modular 4-layer system with strict Pydantic v2 contra
 ```mermaid
 flowchart LR
     U["Web Chat UI / CLI"] --> API["FastAPI /api/chat"]
-    API --> RET["SQLite FTS5 Retriever\nStopwords + Exact SKU Boost"]
-    RET --> RTE["AgentRuntime\nGrounded Evidence Budget"]
-    RTE --> RTR["ModelRouter\nGroq | Ollama | Fake"]
-    RTR --> LLM["Inference + Schema Guard\nCitation Verification"]
-    LLM --> OUT["Streamed Response\nStatus Pill + Document Citations"]
+    API --> RET["SQLite FTS5 Retriever + SKU Boost"]
+    RET --> RTE["AgentRuntime (Evidence Budget)"]
+    RTE --> RTR["ModelRouter (Groq | Ollama)"]
+    RTR --> LLM["LLM + Schema & Citation Guard"]
+    LLM --> OUT["Streamed Reply + Citations"]
 
     style U fill:#1e293b,stroke:#38bdf8,color:#f8fafc
     style API fill:#0f172a,stroke:#818cf8,color:#f8fafc
