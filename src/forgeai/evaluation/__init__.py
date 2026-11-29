@@ -1,12 +1,10 @@
 """ForgeAI eval generator – mine evidence anchors and generate eval cases."""
 from __future__ import annotations
 
-import hashlib
 import json
 import random
 import re
 import uuid
-from pathlib import Path
 from typing import Any, Optional
 
 from pydantic import BaseModel
@@ -281,7 +279,6 @@ def generate_eval_cases(
 
     # Overlap stats per stratum
     dev_cases = [c for c in accepted if c.split == "development"]
-    hold_cases = [c for c in accepted if c.split == "holdout"]
     if dev_cases:
         overlaps = [c.lexical_overlap for c in dev_cases]
         gen_metadata["overlap_stats"]["development"] = {

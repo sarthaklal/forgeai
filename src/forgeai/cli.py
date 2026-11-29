@@ -11,16 +11,15 @@ from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
 
-load_dotenv()
-
 from forgeai.contracts import EvalCase, StopReason
 from forgeai.evaluation.judge import judge_case
 from forgeai.llm.base import LLMError
 from forgeai.llm.router import ModelRouter
 from forgeai.orchestrator import run_build
 from forgeai.reporting import build_scorecard
-from forgeai.retrieval import Retriever
 from forgeai.runtime.agent import AgentRuntime
+
+load_dotenv()
 
 app = typer.Typer(name="forgeai", help="ForgeAI – Grounded AI Assistant Factory")
 console = Console()
@@ -45,7 +44,7 @@ def doctor(
     except Exception as exc:
         table.add_row("SQLite FTS5", "FAIL", str(exc))
         console.print(table)
-        raise typer.Exit(code=2)
+        raise typer.Exit(code=2) from exc
 
     # 2. Router + family conflict validation
     try:
@@ -58,7 +57,7 @@ def doctor(
     except Exception as exc:
         table.add_row("ModelRouter", "FAIL", str(exc))
         console.print(table)
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from exc
 
     # 3. Quick benchmark on runtime model
     try:
@@ -101,10 +100,10 @@ def build(
         )
     except ValueError as exc:
         console.print(f"[red]Invalid input:[/red] {exc}")
-        raise typer.Exit(code=1)
+        raise typer.Exit(code=1) from exc
     except Exception as exc:
         console.print(f"[red]Build failed:[/red] {exc}")
-        raise typer.Exit(code=2)
+        raise typer.Exit(code=2) from exc
 
     if stop_reason == StopReason.paused_quota:
         console.print(f"[yellow]Paused due to quota.[/yellow] Resume with --resume. Output: {out_dir}")

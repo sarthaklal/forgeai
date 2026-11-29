@@ -1,0 +1,42 @@
+name: ForgeAI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (frozen)
+        run: uv sync --frozen
+
+      - name: Lint Python sources with Ruff
+        run: uv run ruff check src tests
+
+      - name: Validate Web Chat UI JavaScript syntax
+        run: |
+          uv run python -c "
+          import re, subprocess
+          from forgeai.server import CHAT_HTML
+          js = re.search(r'<script>(.*)</script>', CHAT_HTML, re.S).group(1)
+          p = subprocess.run(['node', '--check', '-'], input=js, text=True, capture_output=True)
+          assert p.returncode == 0, p.stderr
+          print('Web UI JS syntax OK')
+          "
+
+      - name: Run unit test suite
+        run: uv run pytest -v

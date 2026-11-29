@@ -1,7 +1,6 @@
 """ForgeAI retrieval package – SQLite FTS5 lexical index + optional dense retrieval."""
 from __future__ import annotations
 
-import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -267,7 +266,7 @@ class DenseIndex:
         q_emb = model.encode([query], normalize_embeddings=True)[0]
         scores = (self._embeddings @ q_emb).tolist()
         ranked = sorted(
-            zip(scores, self._records), key=lambda x: x[0], reverse=True
+            zip(scores, self._records, strict=False), key=lambda x: x[0], reverse=True
         )[:top_k]
         return [
             {**rec, "dense_score": score} for score, rec in ranked

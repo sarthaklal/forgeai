@@ -11,6 +11,7 @@
 [![Inference](https://img.shields.io/badge/LLM-Groq%20%7C%20Ollama-F55036?style=for-the-badge)](models.yaml)
 [![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 [![Render](https://img.shields.io/badge/Deployed-Render-46E3B7?style=for-the-badge&logo=render&logoColor=111)](https://forgeai-opdg.onrender.com)
+[![CI](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](#cicd-pipelines)
 [![Tests](https://img.shields.io/badge/Tests-21%20passed-22C55E?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 
 **[Live Web Chat UI](https://forgeai-opdg.onrender.com)** • **[Interactive API Docs](https://forgeai-opdg.onrender.com/docs)** • **[Health Check](https://forgeai-opdg.onrender.com/health)**
@@ -30,7 +31,8 @@ ForgeAI takes an unstructured domain brief and a folder of source documents (`PD
 5. [The Resumable Factory Pipeline](#the-resumable-factory-pipeline)
 6. [Deployed Demo Assistants & Benchmarks](#deployed-demo-assistants--benchmarks)
 7. [Configuration & Environment Variables](#configuration--environment-variables)
-8. [Repository Index](#repository-index)
+8. [CI/CD Pipelines](#cicd-pipelines)
+9. [Repository Index](#repository-index)
 
 ---
 
@@ -216,6 +218,18 @@ Model names are never hardcoded in source code. Both profiles enforce different 
 | `intake`, `groundability`, `agent_gen` | `qwen2.5:7b` | `openai/gpt-oss-20b` |
 | `runtime`, `eval_gen`, `critic`, `patch` | `qwen2.5:7b` | `openai/gpt-oss-120b` |
 | `eval_verify`, `judge` | `gemma3:4b` | `qwen/qwen3.8-27b` |
+
+---
+
+## CI/CD Pipelines
+
+ForgeAI runs automated GitHub Actions pipelines on every push and pull request:
+
+| Workflow | Trigger | Checks |
+|----------|---------|--------|
+| **[`ci.yml`](.github/workflows/ci.yml)** | Push / PR to `main` | Ruff lint check, Web Chat UI JS syntax validation (`node --check`), `21/21` pytest suite |
+| **[`docker.yml`](.github/workflows/docker.yml)** | Push / PR on container/code paths | Production Docker image build + container `/health`, `/api/agents`, and UI smoke test |
+| **[`security.yml`](.github/workflows/security.yml)** | Push / PR to `main` + weekly cron | Full-history secret/API-key scan + GitHub CodeQL Python security analysis |
 
 ---
 

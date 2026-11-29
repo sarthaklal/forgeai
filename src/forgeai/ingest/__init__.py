@@ -4,9 +4,8 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
-import unicodedata
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from forgeai.contracts import EvidenceRecord, IngestionManifest, SourceLocator
 
@@ -124,7 +123,6 @@ def parse_csv(path: Path, root: Path) -> tuple[list[EvidenceRecord], list[str]]:
             reader = csv.DictReader(f)
             if reader.fieldnames is None:
                 return [], [f"{path.name}: empty CSV"]
-            headers = list(reader.fieldnames)
             for row_idx, row in enumerate(reader, start=2):
                 # Represent each row as "key: value | key: value …"
                 text = " | ".join(

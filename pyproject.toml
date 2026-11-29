@@ -37,6 +37,10 @@ packages = ["src/forgeai"]
 [tool.ruff]
 line-length = 100
 
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501", "B008"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [

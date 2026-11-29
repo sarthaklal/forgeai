@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 from typing import Any, Optional
 
+from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -20,7 +21,15 @@ load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
-app = FastAPI(title="ForgeAI", version="0.1.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if not _AGENTS:
+        load_agents()
+    yield
+
+
+app = FastAPI(title="ForgeAI", version="0.1.0", lifespan=_lifespan)
 
 _AGENTS: dict[str, dict[str, Any]] = {}
 
@@ -92,12 +101,6 @@ def load_agents(llm_override: Optional[LLMClient] = None) -> dict[str, dict[str,
             "capability_limits": runtime.agent_def.capability_limits[:3],
         }
     return _AGENTS
-
-
-@app.on_event("startup")
-def _startup() -> None:
-    if not _AGENTS:
-        load_agents()
 
 
 @app.get("/health")

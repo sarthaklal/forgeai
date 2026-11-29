@@ -4,10 +4,9 @@ from __future__ import annotations
 import hashlib
 import json
 from enum import Enum
-from pathlib import Path
 from typing import Any, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field
 
 
 # ---------------------------------------------------------------------------
@@ -51,7 +50,7 @@ class FailureCategory(str, Enum):
 
 
 class JudgeVerdict(str, Enum):
-    pass_ = "pass"
+    pass_ = "pass"  # noqa: S105
     fail = "fail"
     abstain = "abstain"
     disagreement = "judge_disagreement"

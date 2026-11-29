@@ -1,18 +1,14 @@
 """ForgeAI agent generator – emits validated AgentDefinition from requirements."""
 from __future__ import annotations
 
-import hashlib
 import json
-import re
 import uuid
-from pathlib import Path
 from typing import Any, Optional
 
 from pydantic import BaseModel
 
 from forgeai.contracts import (
     AgentDefinition,
-    CoverageStatus,
     Requirements,
     RetrievalConfig,
     ToolConfig,

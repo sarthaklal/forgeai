@@ -1,7 +1,6 @@
 """Ollama provider – local inference via HTTPX."""
 from __future__ import annotations
 
-import json
 import time
 from typing import Any, Optional
 
@@ -12,7 +11,6 @@ from forgeai.llm.base import (
     LLMError,
     LLMUsage,
     ModelNotAvailableError,
-    SchemaValidationError,
 )
 
 OLLAMA_BASE = "http://localhost:11434"
