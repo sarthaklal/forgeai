@@ -229,7 +229,7 @@ ForgeAI runs automated GitHub Actions pipelines on every push and pull request:
 |----------|---------|--------|
 | **[`ci.yml`](.github/workflows/ci.yml)** | Push / PR to `main` | Ruff lint check, Web Chat UI JS syntax validation (`node --check`), `21/21` pytest suite |
 | **[`docker.yml`](.github/workflows/docker.yml)** | Push / PR on container/code paths | Production Docker image build + container `/health`, `/api/agents`, and UI smoke test |
-| **[`security.yml`](.github/workflows/security.yml)** | Push / PR to `main` + weekly cron | Full-history secret/API-key scan + GitHub CodeQL Python security analysis |
+| **[`security.yml`](.github/workflows/security.yml)** | Push / PR to `main` + weekly cron | Full-history secret/API-key scan, Ruff security rules (`--select S`), and CodeQL (on public repos) |
 
 ---
 
