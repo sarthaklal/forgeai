@@ -31,3 +31,20 @@ def test_server_health_and_chat():
     r_chat = client.post("/api/chat", json={"agent_id": "hr-policy", "question": "How many leave days carry over?"})
     assert r_chat.status_code == 200
     assert r_chat.json()["status"] == "answered"
+
+
+def test_agent_dict_citations_and_brackets():
+    fake = FakeClient(default=json.dumps({
+        "status": "success",
+        "answer": {"summary": "Up to 5 days carryover", "limit": 5},
+        "clarification_request": [],
+        "citations": {"Leave Section": ["[1]"]},
+    }))
+    load_agents(llm_override=fake)
+    client = TestClient(app)
+    r = client.post("/api/chat", json={"agent_id": "hr-policy", "question": "Annual leave carryover days?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "answered"
+    assert "summary:" in body["answer"]
+    assert len(body["citations"]) >= 1

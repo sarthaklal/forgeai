@@ -67,7 +67,10 @@ def load_agents(llm_override: Optional[LLMClient] = None) -> dict[str, dict[str,
         try:
             effective_llm = llm_override or groq_llm
             runtime = AgentRuntime.from_bundle(bundle_dir, llm=effective_llm)
-            runtime.retriever.top_k = max(runtime.retriever.top_k, 6)
+            runtime.retriever.top_k = max(runtime.retriever.top_k, 10)
+            runtime.retriever.evidence_budget_tokens = max(
+                runtime.retriever.evidence_budget_tokens, 3200
+            )
         except Exception as exc:
             _AGENTS[slug] = {
                 "slug": slug,

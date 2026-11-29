@@ -48,7 +48,7 @@ class RawAnswer(BaseModel):
     status: str = "answered"
     answer: Any = ""
     clarification_request: Any = ""
-    citations: list[Any] = []
+    citations: Any = []
 
 
 def _format_answer_text(val: Any, indent: int = 0) -> str:
@@ -138,11 +138,50 @@ class AgentRuntime:
 
         t1 = time.perf_counter()
 
-        # 5. Validate citations
+        # 5. Validate citations (handle list, dict-of-refs, single dict, or "[1]" index refs)
         valid_doc_ids = {p["document_id"] for p in passages}
         citations: list[Citation] = []
+        seen_cits: set[tuple[str, str]] = set()
+
+        def _resolve_doc_id(raw_did: str) -> str:
+            cleaned = raw_did.strip().strip("[]")
+            if cleaned in valid_doc_ids:
+                return cleaned
+            if cleaned.isdigit() and passages:
+                idx = int(cleaned) - 1
+                if 0 <= idx < len(passages):
+                    return passages[idx]["document_id"]
+            # Check "[N]" or known doc_id substring inside raw_did
+            import re
+            for vid in valid_doc_ids:
+                if vid in raw_did:
+                    return vid
+            m = re.search(r"\[(\d+)\]", raw_did)
+            if m and passages:
+                idx = int(m.group(1)) - 1
+                if 0 <= idx < len(passages):
+                    return passages[idx]["document_id"]
+            return cleaned if not cleaned else raw_did
+
+        raw_cits = raw_answer.citations if raw_answer else []
+        cit_items: list[Any] = []
+        if isinstance(raw_cits, dict):
+            if "document_id" in raw_cits:
+                cit_items = [raw_cits]
+            else:
+                for k, v in raw_cits.items():
+                    if isinstance(v, list):
+                        for sub in v:
+                            cit_items.append((sub, k) if not isinstance(sub, dict) else sub)
+                    else:
+                        cit_items.append((v, k) if not isinstance(v, dict) else v)
+        elif isinstance(raw_cits, list):
+            cit_items = raw_cits
+        elif raw_cits:
+            cit_items = [raw_cits]
+
         if raw_answer:
-            for c in raw_answer.citations:
+            for c in cit_items:
                 if isinstance(c, dict):
                     did = str(c.get("document_id", ""))
                     loc = str(c.get("locator", ""))
@@ -155,11 +194,9 @@ class AgentRuntime:
                     did = str(c)
                     loc = ""
                     exc = ""
-                if did in valid_doc_ids or not did or did.isdigit():
-                    if did.isdigit() and passages:
-                        idx = int(did) - 1
-                        if 0 <= idx < len(passages):
-                            did = passages[idx]["document_id"]
+                did = _resolve_doc_id(did)
+                if did in valid_doc_ids and (did, loc) not in seen_cits:
+                    seen_cits.add((did, loc))
                     citations.append(Citation(document_id=did, locator=loc, excerpt=exc))
 
         # 6. Build response
