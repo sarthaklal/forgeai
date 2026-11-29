@@ -741,11 +741,27 @@ CHAT_HTML = """\
       sendBtn.disabled = true;
       const thinking = appendThinking();
       try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ agent_id: currentSlug, question: q })
-        });
+        let res;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            res = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ agent_id: currentSlug, question: q })
+            });
+            if ((res.status === 502 || res.status === 503) && attempt === 0) {
+              await new Promise(r => setTimeout(r, 1500));
+              continue;
+            }
+            break;
+          } catch (netErr) {
+            if (attempt === 0) {
+              await new Promise(r => setTimeout(r, 1500));
+              continue;
+            }
+            throw netErr;
+          }
+        }
         const data = await res.json();
         thinking.stop();
         if (!res.ok) {
