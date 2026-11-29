@@ -11,7 +11,7 @@
 [![Inference](https://img.shields.io/badge/LLM-Groq%20%7C%20Ollama-F55036?style=for-the-badge)](models.yaml)
 [![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 [![Render](https://img.shields.io/badge/Deployed-Render-46E3B7?style=for-the-badge&logo=render&logoColor=111)](https://forgeai-opdg.onrender.com)
-[![Tests](https://img.shields.io/badge/Tests-18%20passed-22C55E?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-21%20passed-22C55E?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 
 **[Live Web Chat UI](https://forgeai-opdg.onrender.com)** • **[Interactive API Docs](https://forgeai-opdg.onrender.com/docs)** • **[Health Check](https://forgeai-opdg.onrender.com/health)**
 
@@ -196,7 +196,7 @@ Two pre-built, checkpointed domain assistants are deployed live at [`https://for
 | **`hr-policy`** ([report](demos/hr-policy/run/report.md)) | `leave_policy.md`, `expense_policy.md`, `remote_work_policy.md` | `openai/gpt-oss-120b` | **Dev `64.3%`** (`9/14`), **Holdout `83.3%`** (`5/6`), **Retrieval Hit@K `100%`**; handles cross-doc leave/travel rules, probation vs parental leave tenure gates, and legal/compensation refusals |
 | **`ship-spares`** ([report](demos/ship-spares/run/report.md)) | `catalogue.csv` (`SP-101`–`SP-108`), `supplier_terms.md` | `openai/gpt-oss-120b` | **Retrieval Hit@K `100%`**; exact SKU lookup (`SP-104`, `SP-105`), MOQ checks, `hazmat=true` IMDG Class 9 air-parcel blocks (`SP-107`), warranty expiry math, and non-existent SKU / Net-90 contract refusals |
 
-> **Test Suite:** `18/18` deterministic unit tests passing (`uv run pytest -v`) covering Pydantic contracts, cross-family router validation, quota ledger enforcement, FTS5 multi-SKU retrieval, judge deterministic gates, Wilson score math, and FastAPI endpoints.
+> **Test Suite:** `21/21` deterministic unit tests passing (`uv run pytest -v`) covering Pydantic contracts, cross-family router validation, quota ledger enforcement, FTS5 multi-SKU & long-query retrieval, judge deterministic gates, Wilson score math, and FastAPI endpoints.
 
 ---
 
@@ -230,6 +230,6 @@ Model names are never hardcoded in source code. Both profiles enforce different 
 | **[`models.yaml`](models.yaml)** | Profile routing, model family conflict table, Groq rate limits |
 | **[`prompts/`](prompts/)** | Standalone system prompts for all 8 LLM roles |
 | **[`demos/`](demos/)** | `hr-policy` and `ship-spares` briefs, source docs, controls & run reports |
-| **[`tests/`](tests/)** | 18 deterministic pytest specs (`contracts`, `ingest`, `retrieval`, `quota`, `router`, `judge`, `server`) |
+| **[`tests/`](tests/)** | 21 deterministic pytest specs (`contracts`, `ingest`, `retrieval`, `quota`, `router`, `judge`, `server`) |
 | **[`Dockerfile`](Dockerfile)** | Lightweight Python 3.12 + `uv` production container |
 | **[`render.yaml`](render.yaml)** / **[`railway.json`](railway.json)** | One-click Render Blueprint and Railway deployment configs |

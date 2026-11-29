@@ -765,10 +765,13 @@ CHAT_HTML = """\
             throw netErr;
           }
         }
-        const data = await res.json();
+        const rawBody = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawBody); } catch (_) {}
         thinking.stop();
         if (!res.ok) {
-          appendAnimatedBotMsg("Error: " + (data.detail || res.statusText), '<span class="status-pill st-refused">error</span>', "");
+          const msg = data.detail || (res.status === 403 ? "Request blocked by security filter (403)." : res.statusText || `HTTP ${res.status}`);
+          appendAnimatedBotMsg("Error: " + msg, '<span class="status-pill st-refused">blocked</span>', "");
         } else {
           const text = data.answer || data.clarification_request || "(no answer)";
           const stClass = "st-" + (data.status || "answered");
