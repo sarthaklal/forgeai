@@ -143,15 +143,17 @@ class LexicalIndex:
         if not raw_tokens:
             return []
         content_tokens = [t for t in raw_tokens if t.lower() not in _STOPWORDS]
-        tokens = (content_tokens or raw_tokens)[:32]
-        # Preserve unique tokens in order
+        candidates = content_tokens or raw_tokens
+        # Deduplicate while preserving both head and tail keywords from long queries
         seen: set[str] = set()
         unique_tokens: list[str] = []
-        for t in tokens:
+        for t in candidates:
             tl = t.lower()
             if tl not in seen:
                 seen.add(tl)
                 unique_tokens.append(t)
+        if len(unique_tokens) > 64:
+            unique_tokens = unique_tokens[:24] + unique_tokens[-40:]
         safe_q = " OR ".join(f'"{t}"' for t in unique_tokens)
         rows = conn.execute(
             """
@@ -332,11 +334,15 @@ class Retriever:
 
         lex_hits = self.lexical.search(query, top_k=self.candidate_count)
 
-        # Boost exact identifier matches (e.g. SP-104, HR-POL-01) so long queries never miss codes
-        id_matches = re.findall(r"\b[A-Za-z]{1,6}-\d{2,6}(?:-[A-Za-z0-9]+)?\b", query)
+        # Boost exact identifier matches (e.g. SP-104, sp104, sp 104, HR-POL-01)
+        id_raw = re.findall(r"\b([A-Za-z]{1,6})[-\s]?(\d{2,6}(?:-[A-Za-z0-9]+)?)\b", query)
+        id_variants: list[str] = []
+        for prefix, num in id_raw:
+            id_variants.append(f"{prefix.upper()}-{num}")
+            id_variants.append(f"{prefix.upper()}{num}")
         exact_hits: list[dict[str, Any]] = []
         seen_ids: set[str] = set()
-        for ident in id_matches:
+        for ident in dict.fromkeys(id_variants):
             for hit in self.lexical.exact_lookup(ident):
                 rid = hit["record_id"]
                 if rid not in seen_ids:

@@ -84,3 +84,36 @@ def test_long_multi_identifier_query_boosts_skus(tmp_path: Path):
     assert "r_104" in hit_ids
     assert "r_105" in hit_ids
     assert "r_terms" in hit_ids
+
+
+def test_buried_question_at_end_and_no_hyphen_sku(tmp_path: Path):
+    records = [
+        EvidenceRecord(
+            record_id="r_leave",
+            document_id="leave.md",
+            file_path="leave.md",
+            locator=SourceLocator(document_id="leave.md", file_path="leave.md", locator_type="heading", value="Parental"),
+            text="Primary caregivers get 16 weeks of paid parental leave after 6 months.",
+            token_count=12,
+            chunk_index=0,
+        ),
+        EvidenceRecord(
+            record_id="r_sku",
+            document_id="catalogue.csv",
+            file_path="catalogue.csv",
+            locator=SourceLocator(document_id="catalogue.csv", file_path="catalogue.csv", locator_type="row", value=5),
+            text="sku: SP-104 | part_name: Turbocharger Bearing | unit_price_usd: 1250.00",
+            token_count=12,
+            chunk_index=0,
+        ),
+    ]
+    idx = LexicalIndex(tmp_path / "index.sqlite")
+    idx.build(records)
+    retriever = Retriever(idx, top_k=4, evidence_budget_tokens=1000)
+
+    long_q = ("padding filler irrelevant words extra details " * 30) + " what about primary caregivers paid parental leave?"
+    hits = retriever.retrieve(long_q)
+    assert any(h["record_id"] == "r_leave" for h in hits)
+
+    sku_hits = retriever.retrieve("sp104 price")
+    assert any(h["record_id"] == "r_sku" for h in sku_hits)

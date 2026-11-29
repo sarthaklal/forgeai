@@ -48,3 +48,13 @@ def test_agent_dict_citations_and_brackets():
     assert body["status"] == "answered"
     assert "summary:" in body["answer"]
     assert len(body["citations"]) >= 1
+
+
+def test_punctuation_only_query_handled_without_llm_call():
+    fake = FakeClient()
+    load_agents(llm_override=fake)
+    client = TestClient(app)
+    r = client.post("/api/chat", json={"agent_id": "hr-policy", "question": "???"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "clarification_needed"
+    assert len(fake.call_log) == 0

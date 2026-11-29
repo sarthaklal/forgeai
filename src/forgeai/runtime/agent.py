@@ -105,8 +105,21 @@ class AgentRuntime:
             self.reset_history()
 
         t0 = time.perf_counter()
+        import re
+        clean_q = (question or "").strip()
+        if not re.search(r"[A-Za-z0-9]", clean_q):
+            resp = AgentResponse(
+                status=ResponseStatus.clarification_needed,
+                clarification_request="Please ask a question with specific words or identifiers related to the assistant's documents.",
+                answer="Please ask a question with specific words or identifiers related to the assistant's documents.",
+            )
+            return resp, {"latency_s": round(time.perf_counter() - t0, 4), "passages_retrieved": 0, "usage": {}}
+
+        if len(clean_q) > 4000:
+            clean_q = clean_q[:1500] + " ... " + clean_q[-2000:]
+
         # 1. Retrieve evidence (or use frozen)
-        passages = frozen_evidence if frozen_evidence is not None else self.retriever.retrieve(question)
+        passages = frozen_evidence if frozen_evidence is not None else self.retriever.retrieve(clean_q)
 
         # 2. Build system prompt with evidence
         sys_prompt = build_runtime_system_prompt(self.agent_def, passages)
@@ -115,7 +128,7 @@ class AgentRuntime:
         messages: list[dict[str, str]] = [{"role": "system", "content": sys_prompt}]
         for h in self._history[-6:]:  # bounded history
             messages.append(h)
-        messages.append({"role": "user", "content": question})
+        messages.append({"role": "user", "content": clean_q})
 
         # 4. Call LLM with structured output
         schema_repair_count = 0

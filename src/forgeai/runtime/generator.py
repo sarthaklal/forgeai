@@ -197,5 +197,8 @@ def build_runtime_system_prompt(
         f"{'='*60}\n"
         f"{passages_text}\n"
         f"{'='*60}\n\n"
-        f"Use ONLY the evidence above. Cite document_id and locator for every factual claim."
+        f"Rules:\n"
+        f"- Use ONLY the evidence above and return valid JSON with a prose string in 'answer' and list of {{document_id, locator}} in 'citations'.\n"
+        f"- If a message mixes an in-scope question with an out-of-scope request, answer the in-scope part from evidence AND explicitly refuse the out-of-scope part.\n"
+        f"- Status guide: use 'answered' when explaining what is or is not permitted by policy; use 'refused' only when refusing prohibited/out-of-scope requests; use 'clarification_needed' when asking the user to clarify; use 'insufficient_evidence' when the corpus lacks the requested topic."
     )
