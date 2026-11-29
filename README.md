@@ -38,19 +38,35 @@ ForgeAI takes an unstructured domain brief and a folder of source documents (`PD
 
 ForgeAI turns a document corpus into an evaluated assistant with strict anti-hallucination guarantees:
 
-```
-Brief + Docs (PDF/CSV/MD/TXT)
-   │
-   ▼
-Ingest & FTS5 Index ──▶ Intake & Groundability ──▶ Agent Bundle Generation
-                                                            │
-   ┌────────────────────────────────────────────────────────┘
-   ▼
-Cross-Family Eval Gen ──▶ Baseline Eval + Deterministic Gates ──▶ Critic / Patch Loop
-                                                                        │
-                                  (>= +2 pass gain or critical fix) ────┤
-                                                                        ▼
-                              Holdout Eval + Wilson Scorecard ──▶ FastAPI Web Chat UI
+```mermaid
+flowchart TD
+    IN["Brief + Source Docs (PDF, CSV, MD, TXT)"] --> ING["1. Ingest and Chunking\nStable page / row / heading locators"]
+    ING --> IDX["2. SQLite FTS5 Index\nBM25 + Stopword Filter + SKU Boost"]
+    IDX --> INT["3. Intake and Groundability\nScope, refusals, topic coverage map"]
+    INT --> GEN["4. Agent Bundle Generator\nSystem prompt, retrieval budget and tools"]
+    GEN --> EVALGEN["5. Stratified Eval Generator\nCross-family verifier (eval_verify != eval_gen)"]
+
+    EVALGEN --> BASE["6. Baseline Dev Evaluation\nDeterministic Gates + Cross-Family Judge"]
+    BASE --> GATE{"Pass Rate >= 90%\nor Max Iterations?"}
+
+    GATE -- "No" --> CRITIC["7. Critic and Prompt Patch\nDiagnose misses / hallucinations / refusals"]
+    CRITIC --> REEVAL["Re-evaluate Dev Split"]
+    REEVAL --> PROMO{"Net Gain >= +2\nor Critical Fix?"}
+    PROMO -- "Promote" --> GATE
+    PROMO -- "Rollback" --> HOLD
+
+    GATE -- "Yes" --> HOLD["8. Holdout and Control Eval\n95% Wilson Confidence Intervals"]
+    HOLD --> SERVE["9. FastAPI Web Chat UI and CLI\nGrounded answers with citation chips"]
+
+    BASE -. "Quota Limit Hit" .-> PAUSE["checkpoint.json\nExit 3 (paused_quota) -> --resume"]
+    PAUSE -. "Resume" .-> BASE
+
+    style IN fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    style IDX fill:#0f172a,stroke:#818cf8,color:#f8fafc
+    style GEN fill:#0f172a,stroke:#38bdf8,color:#f8fafc
+    style BASE fill:#0f172a,stroke:#a855f7,color:#f8fafc
+    style SERVE fill:#064e3b,stroke:#22c55e,color:#ecfdf5
+    style PAUSE fill:#451a03,stroke:#f59e0b,color:#fef3c7
 ```
 
 ### Core Guarantees
@@ -131,6 +147,21 @@ Then open [`http://localhost:8000`](http://localhost:8000).
 ## Architecture Overview
 
 ForgeAI is structured as a modular 4-layer system with strict Pydantic v2 contracts between every stage:
+
+```mermaid
+flowchart LR
+    U["Web Chat UI / CLI"] --> API["FastAPI /api/chat"]
+    API --> RET["SQLite FTS5 Retriever\nStopwords + Exact SKU Boost"]
+    RET --> RTE["AgentRuntime\nGrounded Evidence Budget"]
+    RTE --> RTR["ModelRouter\nGroq | Ollama | Fake"]
+    RTR --> LLM["Inference + Schema Guard\nCitation Verification"]
+    LLM --> OUT["Streamed Response\nStatus Pill + Document Citations"]
+
+    style U fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    style API fill:#0f172a,stroke:#818cf8,color:#f8fafc
+    style RET fill:#0f172a,stroke:#38bdf8,color:#f8fafc
+    style OUT fill:#064e3b,stroke:#22c55e,color:#ecfdf5
+```
 
 | Layer | Modules | Responsibility |
 |-------|---------|----------------|
