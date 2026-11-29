@@ -26,6 +26,17 @@ except ImportError:
 # Lexical index (FTS5)
 # ---------------------------------------------------------------------------
 
+_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "could",
+    "do", "does", "for", "from", "get", "had", "has", "have", "he", "her",
+    "him", "his", "how", "i", "if", "in", "into", "is", "it", "its", "may",
+    "me", "my", "no", "not", "of", "on", "or", "our", "out", "she", "should",
+    "so", "some", "that", "the", "their", "them", "then", "there", "these",
+    "they", "this", "to", "up", "us", "vs", "was", "we", "were", "what",
+    "when", "where", "which", "who", "will", "with", "would", "you", "your",
+})
+
+
 class LexicalIndex:
     """SQLite FTS5-backed lexical search index."""
 
@@ -128,10 +139,20 @@ class LexicalIndex:
         import re
 
         conn = self._connect()
-        tokens = re.findall(r"[A-Za-z0-9_]+", query)
-        if not tokens:
+        raw_tokens = re.findall(r"[A-Za-z0-9_]+", query)
+        if not raw_tokens:
             return []
-        safe_q = " OR ".join(f'"{t}"' for t in tokens[:12])
+        content_tokens = [t for t in raw_tokens if t.lower() not in _STOPWORDS]
+        tokens = (content_tokens or raw_tokens)[:32]
+        # Preserve unique tokens in order
+        seen: set[str] = set()
+        unique_tokens: list[str] = []
+        for t in tokens:
+            tl = t.lower()
+            if tl not in seen:
+                seen.add(tl)
+                unique_tokens.append(t)
+        safe_q = " OR ".join(f'"{t}"' for t in unique_tokens)
         rows = conn.execute(
             """
             SELECT m.record_id, m.document_id, m.file_path, m.locator_type,
@@ -306,14 +327,33 @@ class Retriever:
         self.use_rank_fusion = use_rank_fusion and dense is not None
 
     def retrieve(self, query: str) -> list[dict[str, Any]]:
-        """Return passages for the query, respecting token budget."""
+        """Return passages for the query, boosting exact identifiers and respecting token budget."""
+        import re
+
         lex_hits = self.lexical.search(query, top_k=self.candidate_count)
+
+        # Boost exact identifier matches (e.g. SP-104, HR-POL-01) so long queries never miss codes
+        id_matches = re.findall(r"\b[A-Za-z]{1,6}-\d{2,6}(?:-[A-Za-z0-9]+)?\b", query)
+        exact_hits: list[dict[str, Any]] = []
+        seen_ids: set[str] = set()
+        for ident in id_matches:
+            for hit in self.lexical.exact_lookup(ident):
+                rid = hit["record_id"]
+                if rid not in seen_ids:
+                    seen_ids.add(rid)
+                    exact_hits.append(hit)
 
         if self.use_rank_fusion and self.dense:
             dense_hits = self.dense.search(query, top_k=self.candidate_count)
-            candidates = reciprocal_rank_fusion(lex_hits, dense_hits)
+            merged = reciprocal_rank_fusion(lex_hits, dense_hits)
         else:
-            candidates = lex_hits
+            merged = lex_hits
+
+        candidates = list(exact_hits)
+        for hit in merged:
+            if hit["record_id"] not in seen_ids:
+                seen_ids.add(hit["record_id"])
+                candidates.append(hit)
 
         # Apply top_k and token budget
         selected: list[dict[str, Any]] = []

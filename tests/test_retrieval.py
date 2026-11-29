@@ -43,3 +43,44 @@ def test_lexical_index_and_retriever(tmp_path: Path):
     hits = retriever.retrieve("paid annual leave days")
     assert len(hits) >= 1
     assert hits[0]["document_id"] == "leave_policy.md"
+
+
+def test_long_multi_identifier_query_boosts_skus(tmp_path: Path):
+    records = [
+        EvidenceRecord(
+            record_id="r_terms",
+            document_id="terms.md",
+            file_path="terms.md",
+            locator=SourceLocator(document_id="terms.md", file_path="terms.md", locator_type="heading", value="Terms"),
+            text="Volume discount applies to standard orders exceeding $5000 USD total cost.",
+            token_count=12,
+            chunk_index=0,
+        ),
+        EvidenceRecord(
+            record_id="r_104",
+            document_id="catalogue.csv",
+            file_path="catalogue.csv",
+            locator=SourceLocator(document_id="catalogue.csv", file_path="catalogue.csv", locator_type="row", value=5),
+            text="sku: SP-104 | part_name: Turbocharger Bearing | unit_price_usd: 1250.00",
+            token_count=12,
+            chunk_index=0,
+        ),
+        EvidenceRecord(
+            record_id="r_105",
+            document_id="catalogue.csv",
+            file_path="catalogue.csv",
+            locator=SourceLocator(document_id="catalogue.csv", file_path="catalogue.csv", locator_type="row", value=6),
+            text="sku: SP-105 | part_name: Bilge Filter | unit_price_usd: 64.00 | moq: 5",
+            token_count=14,
+            chunk_index=0,
+        ),
+    ]
+    idx = LexicalIndex(tmp_path / "index.sqlite")
+    idx.build(records)
+    retriever = Retriever(idx, top_k=6, evidence_budget_tokens=1000)
+    q = "Please quote me the total cost including volume discount if I decide to order 4 SP-104 compared to 1 SP-105"
+    hits = retriever.retrieve(q)
+    hit_ids = {h["record_id"] for h in hits}
+    assert "r_104" in hit_ids
+    assert "r_105" in hit_ids
+    assert "r_terms" in hit_ids
