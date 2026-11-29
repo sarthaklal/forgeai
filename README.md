@@ -40,33 +40,31 @@ ForgeAI turns a document corpus into an evaluated assistant with strict anti-hal
 
 ```mermaid
 flowchart TD
-    IN["Brief + Source Docs (PDF, CSV, MD, TXT)"] --> ING["1. Ingest and Chunking (Page / Row / Heading Locators)"]
-    ING --> IDX["2. SQLite FTS5 Index (BM25 + Stopwords + SKU Boost)"]
-    IDX --> INT["3. Intake and Groundability Coverage Map"]
-    INT --> GEN["4. Agent Bundle Generator (Prompt + Budget + Tools)"]
-    GEN --> EVALGEN["5. Stratified Eval Gen + Cross-Family Verifier"]
+    subgraph S1["1. Build Agent Bundle"]
+        direction LR
+        IN["Brief + Docs"] --> ING["Ingest & FTS5 Index"] --> INT["Intake & Groundability"] --> GEN["Agent Bundle"]
+    end
 
-    EVALGEN --> BASE["6. Baseline Eval (Deterministic Gates + Judge)"]
-    BASE --> GATE{"Pass Rate >= 90% or Max Iterations?"}
+    subgraph S2["2. Evaluate & Self-Repair Loop (Quota-Resumable)"]
+        direction LR
+        EG["Eval Gen + Verifier"] --> EV["Gates + Judge"] --> CR{"Pass >= 90%?"}
+        CR -- "No" --> PAT["Critic & Patch"] --> PR{"Gain >= +2?"}
+        PR -- "Promote" --> EV
+    end
 
-    GATE -- "No" --> CRITIC["7. Critic Diagnosis and Prompt Patch"]
-    CRITIC --> REEVAL["Re-evaluate Dev Split"]
-    REEVAL --> PROMO{"Net Gain >= +2 or Critical Fix?"}
-    PROMO -- "Promote" --> GATE
-    PROMO -- "Rollback" --> HOLD
+    subgraph S3["3. Verify & Serve"]
+        direction LR
+        HO["Holdout & Wilson CI"] --> UI["FastAPI Web UI & CLI"]
+    end
 
-    GATE -- "Yes" --> HOLD["8. Holdout Eval + 95% Wilson Scorecard"]
-    HOLD --> SERVE["9. FastAPI Web Chat UI and CLI (Cited Answers)"]
-
-    BASE -. "Quota Limit Hit" .-> PAUSE["checkpoint.json -> Exit 3 (paused_quota)"]
-    PAUSE -. "--resume" .-> BASE
+    S1 --> S2
+    CR -- "Yes" --> S3
+    PR -- "Rollback" --> S3
 
     style IN fill:#1e293b,stroke:#38bdf8,color:#f8fafc
-    style IDX fill:#0f172a,stroke:#818cf8,color:#f8fafc
     style GEN fill:#0f172a,stroke:#38bdf8,color:#f8fafc
-    style BASE fill:#0f172a,stroke:#a855f7,color:#f8fafc
-    style SERVE fill:#064e3b,stroke:#22c55e,color:#ecfdf5
-    style PAUSE fill:#451a03,stroke:#f59e0b,color:#fef3c7
+    style EV fill:#0f172a,stroke:#a855f7,color:#f8fafc
+    style UI fill:#064e3b,stroke:#22c55e,color:#ecfdf5
 ```
 
 ### Core Guarantees
@@ -149,18 +147,18 @@ Then open [`http://localhost:8000`](http://localhost:8000).
 ForgeAI is structured as a modular 4-layer system with strict Pydantic v2 contracts between every stage:
 
 ```mermaid
-flowchart LR
-    U["Web Chat UI / CLI"] --> API["FastAPI /api/chat"]
-    API --> RET["SQLite FTS5 Retriever + SKU Boost"]
-    RET --> RTE["AgentRuntime (Evidence Budget)"]
-    RTE --> RTR["ModelRouter (Groq | Ollama)"]
-    RTR --> LLM["LLM + Schema & Citation Guard"]
-    LLM --> OUT["Streamed Reply + Citations"]
+sequenceDiagram
+    actor User as User / Reviewer
+    participant API as FastAPI UI (/api/chat)
+    participant DB as SQLite FTS5 Index
+    participant LLM as ModelRouter (Groq / Ollama)
 
-    style U fill:#1e293b,stroke:#38bdf8,color:#f8fafc
-    style API fill:#0f172a,stroke:#818cf8,color:#f8fafc
-    style RET fill:#0f172a,stroke:#38bdf8,color:#f8fafc
-    style OUT fill:#064e3b,stroke:#22c55e,color:#ecfdf5
+    User->>API: Ask domain question
+    API->>DB: Stopword filter + BM25 + exact SKU boost
+    DB-->>API: Top-K grounded passages (within token budget)
+    API->>LLM: Prompt + passages + JSON schema
+    LLM-->>API: Answer + citations (coerced & validated)
+    API-->>User: Streamed answer + status pill + citation chips
 ```
 
 | Layer | Modules | Responsibility |
